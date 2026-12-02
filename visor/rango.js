@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import { Fuente, modular, cargarImg, marcoPS1 } from "./pantallas_vr.js";
 
@@ -352,7 +353,7 @@ export class PantallaRango {
         this.select = 0;
         this.count = 0;
         if (this.rango.est.nivel === -1) {
-          this._terminar("muy fácil");
+          this._terminar(ui("muy fácil"));
           return;
         }
       }

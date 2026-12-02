@@ -1,3 +1,4 @@
+import { ui, interfaceLanguage } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 const ACTIVO = !!(window.MGSApp || window.MGSCasco || window.MGSIphone);
 
@@ -73,26 +74,26 @@ function falta(rel) {
   return p && est.info.partes[p] && !est.cargadas.has(p) ? p : null;
 }
 
-const ES = /^es/i.test(navigator.language || "");
+const ES = interfaceLanguage === "es";
 
 function textos(p) {
   const i = est.info?.partes?.[p] || {}, archivo = i.archivo || `MGS_${p}.mgs`, tam = mb(i.bytes);
-  const titulo = p === "disco2" ? "PLEASE INSERT DISC 2" : ES ? `FALTA: ${i.titulo?.es || p.toUpperCase()}` : `MISSING: ${i.titulo?.en || p.toUpperCase()}`;
+  const titulo = p === "disco2" ? "PLEASE INSERT DISC 2" : ES ? `${ui("FALTA: ")}${i.titulo?.es || p.toUpperCase()}` : `MISSING: ${i.titulo?.en || p.toUpperCase()}`;
   return {
     titulo: titulo,
-    es: `Para seguir hace falta ${archivo} (${tam}). Elegilo: se guarda en este aparato y no se vuelve a pedir.`,
+    es: `${ui("Para seguir hace falta ")}${archivo} (${tam}). Elegilo: se guarda en este aparato y no se vuelve a pedir.`,
     en: `To continue you need ${archivo} (${tam}). Choose it: it is saved on this device and not asked again.`,
-    sinModo: "Este aparato no puede guardar más archivos desde acá. / This device cannot save more files from here.",
+    sinModo: ui("Este aparato no puede guardar más archivos desde acá. / This device cannot save more files from here."),
     archivo: archivo
   };
 }
 
 const ERRORES = {
-  otra: (n, a) => `Ese es ${n}; hace falta ${a}. / That is ${n}; ${a} is needed.`,
-  formato: () => "Ese no es un archivo .mgs válido. / That is not a valid .mgs file.",
+  otra: (n, a) => `Ese es ${n}${ui("; hace falta ")}${a}. / That is ${n}; ${a} is needed.`,
+  formato: () => ui("Ese no es un archivo .mgs válido. / That is not a valid .mgs file."),
   abrir: () => "No se pudo abrir. Copialo a la memoria del aparato, no a la nube. / Could not open it. Copy it to the device storage, not the cloud.",
-  espacio: n => `No hay espacio: hacen falta ${n} libres. / Not enough space: ${n} free needed.`,
-  fallo: () => "No se pudo guardar. Probá de nuevo. / It could not be saved. Please try again."
+  espacio: n => `${ui("No hay espacio: hacen falta ")}${n} libres. / Not enough space: ${n} free needed.`,
+  fallo: () => ui("No se pudo guardar. Probá de nuevo. / It could not be saved. Please try again.")
 };
 
 let caja = null, esperaNativa = null;
@@ -123,15 +124,21 @@ function ventana(p, ctx) {
   d.setAttribute("role", "dialog");
   d.setAttribute("aria-modal", "true");
   const idioma = p.startsWith("idioma_");
-  d.innerHTML = `<div class="caja"><b></b><p class="es"></p><p class="en"></p><progress max="1" value="0" hidden></progress><p class="error" role="alert"></p>` + `<button class="elegir">ELEGIR ${t.archivo} / CHOOSE FILE</button><input type="file" accept=".mgs">` + (idioma ? '<button class="ingles chico">SEGUIR EN INGLÉS / CONTINUE IN ENGLISH</button>' : "") + `<button class="no chico">${ctx.escenario ? "QUEDARME ACÁ / STAY HERE" : "AHORA NO / NOT NOW"}</button></div>`;
+  d.innerHTML = `<div class="caja"><b></b><p class="es"></p><p class="en"></p><progress max="1" value="0" hidden></progress><p class="error" role="alert"></p>` + `<button class="elegir">ELEGIR ${t.archivo} / CHOOSE FILE</button><input type="file" accept=".mgs">` + (idioma ? '<button class="ingles chico">SEGUIR EN INGLÉS / CONTINUE IN ENGLISH</button>' : "") + `<button class="no chico">${ctx.escenario ? ui("QUEDARME ACÁ / STAY HERE") : ui("AHORA NO / NOT NOW")}</button></div>`;
   d.querySelector("b").textContent = t.titulo;
   d.querySelector(".es").textContent = modo ? t.es : t.sinModo;
   d.querySelector(".en").textContent = modo ? t.en : "";
+  if (!ES && modo) {
+    d.querySelector(".es").hidden = true;
+    d.querySelector(".elegir").textContent = "Choose " + t.archivo;
+    const englishButton = d.querySelector(".ingles");
+    if (englishButton) englishButton.textContent = "Continue in English";
+  }
   if (!modo) d.querySelector(".elegir").hidden = true;
   document.body.appendChild(d);
   caja = d;
   const error = m => {
-    d.querySelector(".error").textContent = m || "";
+    d.querySelector(".error").textContent = (!ES && m ? m.split(" / ").at(-1) : m) || "";
   };
   const barra = d.querySelector("progress"), botones = [ ...d.querySelectorAll("button") ];
   const ocupado = si => {

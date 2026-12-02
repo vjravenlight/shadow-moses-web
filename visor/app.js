@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import * as debug from "./debug.js";
 
@@ -915,9 +916,9 @@ function revisarZonasCodec() {
 }
 
 const VISTAS = [ "primera", "hombro", "arriba" ], NOMBRE_VISTA = {
-  primera: "1ra persona",
-  hombro: "3ra persona (MGS3/4)",
-  arriba: "original (cámara del juego)"
+  primera: ui("1ra persona"),
+  hombro: ui("3ra persona (MGS3/4)"),
+  arriba: ui("original (cámara del juego)")
 };
 
 let vista = (() => {
@@ -960,7 +961,7 @@ const yawCabezaVR = () => {
   return Math.atan2(-_dirCab.x, -_dirCab.z);
 };
 
-const DIFICULTADES = [ "muy fácil", "fácil", "normal", "difícil", "extremo" ];
+const DIFICULTADES = [ ui("muy fácil"), ui("fácil"), "normal", ui("difícil"), "extremo" ];
 
 let dificultad = (() => {
   try {
@@ -1158,9 +1159,9 @@ navigator.xr?.isSessionSupported?.("immersive-vr").then(ok => {
         optionalFeatures: [ "local-floor", "bounded-floor", "hand-tracking" ]
       });
       await R.xr.setSession(ses);
-      b.textContent = "Salir de VR";
+      b.textContent = ui("Salir de VR");
       ses.addEventListener("end", () => {
-        b.textContent = "Entrar a VR";
+        b.textContent = ui("Entrar a VR");
       });
     } catch (e) {
       aviso("VR no disponible");
@@ -1809,7 +1810,7 @@ async function guardarGrabacion(nombre) {
     return;
   }
   descargar(b, archivo);
-  aviso(`Video guardado: ${archivo} (${(b.size / 1e6).toFixed(1)} MB)`);
+  aviso(`${ui("Video guardado: ")}${archivo} (${(b.size / 1e6).toFixed(1)} MB)`);
 }
 
 function bajarVideosXR() {
@@ -1824,8 +1825,8 @@ R.xr.addEventListener("sessionend", () => bajarVideosXR());
 function ponerGrabarCine(si = !grabarCine) {
   grabarCine = !!si && grabador.soportado;
   const b = $("#opt-grabar");
-  if (b) b.textContent = "Grabar cinemáticas: " + (grabarCine ? "sí" : "no");
-  aviso(grabarCine ? "Las cinemáticas se graban en video (se bajan al terminar cada una)" : "Grabar cinemáticas: no");
+  if (b) b.textContent = ui("Grabar cinemáticas: ") + (grabarCine ? ui("sí") : "no");
+  aviso(grabarCine ? ui("Las cinemáticas se graban en video (se bajan al terminar cada una)") : ui("Grabar cinemáticas: no"));
   return grabarCine;
 }
 
@@ -1990,17 +1991,17 @@ function aplicarLuz(root = scene) {
     if (!luzOriginal) luzMod.malla(o);
   });
   luzMod.activar(!luzOriginal && modo === "escenarios" ? luzNivel : null);
-  $("#opt-luz").textContent = "Luz: " + (luzOriginal ? "original" : "moderna") + " (L)";
+  $("#opt-luz").textContent = ui("Luz: ") + (luzOriginal ? "original" : ui("moderna")) + " (L)";
   if (cuerpo) ocultarCuerpo(cuerpo, cuerpo.oculto);
 }
 
 function aplicarPixel() {
-  $("#opt-pixel").textContent = "Texturas: " + (texturasPixel.pixel ? "pixeladas" : "suavizadas") + " (P)";
+  $("#opt-pixel").textContent = ui("Texturas: ") + (texturasPixel.pixel ? ui("pixeladas") : ui("suavizadas")) + " (P)";
 }
 
 texturasPixel.alCambiar(() => {
   aplicarPixel();
-  aviso("Texturas " + (texturasPixel.pixel ? "pixeladas (como la PS1)" : "suavizadas"));
+  aviso("Texturas " + (texturasPixel.pixel ? "pixeladas (como la PS1)" : ui("suavizadas")));
 });
 
 $("#opt-luz").onclick = () => alternarLuz();
@@ -2031,10 +2032,10 @@ function luzParaComparar(si) {
 comparador.alCambiar = si => {
   luzParaComparar(si || comparador.alterna);
   const b = $("#opt-comparar");
-  if (b) b.textContent = "Comparar original / mejorado: " + (si ? "sí" : "no");
+  if (b) b.textContent = ui("Comparar original / mejorado: ") + (si ? ui("sí") : "no");
 };
 
-comparador.alCambiarLado = l => aviso(l === "original" ? "ORIGINAL (LUZ DE LA PS1)" : "MEJORADO (LUZ MODERNA Y AJUSTES)");
+comparador.alCambiarLado = l => aviso(l === "original" ? ui("ORIGINAL (LUZ DE LA PS1)") : ui("MEJORADO (LUZ MODERNA Y AJUSTES)"));
 
 function ladoComparador(lado) {
   const orig = lado === null ? luzOriginal : lado === "original";
@@ -2066,8 +2067,8 @@ function alternarComparadorVR() {
 
 function rotularOpcionOriginal() {
   const c = $("#opt-caption"), m = $("#opt-mono");
-  if (c) c.textContent = "Subtítulos (CAPTION): " + (caption.on ? "sí" : "no");
-  if (m) m.textContent = "Sonido: " + (audioMGS.mono ? "mono" : "estéreo");
+  if (c) c.textContent = ui("Subtítulos (CAPTION): ") + (caption.on ? ui("sí") : "no");
+  if (m) m.textContent = ui("Sonido: ") + (audioMGS.mono ? "mono" : ui("estéreo"));
 }
 
 addEventListener("mgs:opcion", e => {
@@ -2099,7 +2100,7 @@ addEventListener("mgs:opcion", e => {
   const b = $("#opt-comparar");
   if (b) b.onclick = () => {
     if (modo !== "escenarios") {
-      aviso("Comparar: entrá a un escenario");
+      aviso(ui("Comparar: entrá a un escenario"));
       return;
     }
     comparador.poner();
@@ -2116,7 +2117,7 @@ function rotularImagen() {
   pon("#opt-brillo", "Brillo: " + ajustes.nombre("brillo").toLowerCase());
   pon("#opt-contraste", "Contraste: " + ajustes.nombre("contraste").toLowerCase());
   pon("#opt-color", "Color: " + ajustes.nombre("color").toLowerCase());
-  pon("#opt-poligonos", "Polígonos: " + (normalesSuaves.suaves ? "suaves" : "originales"));
+  pon("#opt-poligonos", ui("Polígonos: ") + (normalesSuaves.suaves ? "suaves" : "originales"));
 }
 
 function cambiarAjuste(k, dir = 1, vuelta = false) {
@@ -2147,8 +2148,8 @@ for (const k of [ "brillo", "contraste", "color" ]) {
 rotularImagen();
 
 const rotular = () => {
-  $("#opt-sombras").textContent = "Sombras: " + (conSombras ? "sí" : "no");
-  $("#opt-pantalla").textContent = document.fullscreenElement ? "Salir de pantalla completa" : "Pantalla completa";
+  $("#opt-sombras").textContent = ui("Sombras: ") + (conSombras ? ui("sí") : "no");
+  $("#opt-pantalla").textContent = document.fullscreenElement ? ui("Salir de pantalla completa") : ui("Pantalla completa");
 };
 
 $("#opt-sombras").onclick = () => {
@@ -2199,12 +2200,12 @@ $("#opt-dif").onclick = () => {
   try {
     localStorage.setItem("sm_dif", dificultad);
   } catch {}
-  $("#opt-dif").textContent = "Dificultad: " + DIFICULTADES[dificultad];
+  $("#opt-dif").textContent = ui("Dificultad: ") + DIFICULTADES[dificultad];
   inventario.dificultad = dificultad;
   inventario.aplicarMaximos(inventario.nivelHistoria);
 };
 
-$("#opt-dif").textContent = "Dificultad: " + DIFICULTADES[dificultad];
+$("#opt-dif").textContent = ui("Dificultad: ") + DIFICULTADES[dificultad];
 
 {
   const b = document.getElementById("opt-puerto2");
@@ -2216,18 +2217,18 @@ $("#opt-dif").textContent = "Dificultad: " + DIFICULTADES[dificultad];
     }
   };
   if (b) {
-    b.textContent = "Mando: puerto " + (lee() ? 2 : 1);
+    b.textContent = ui("Mando: puerto ") + (lee() ? 2 : 1);
     b.onclick = () => {
       const si = !lee();
       try {
         localStorage.setItem("sm_puerto2", si ? "1" : "0");
       } catch {}
-      b.textContent = "Mando: puerto " + (si ? 2 : 1);
+      b.textContent = ui("Mando: puerto ") + (si ? 2 : 1);
     };
   }
 }
 
-$("#opt-vista").textContent = "Vista: " + NOMBRE_VISTA[vista];
+$("#opt-vista").textContent = ui("Vista: ") + NOMBRE_VISTA[vista];
 
 document.addEventListener("fullscreenchange", rotular);
 
@@ -2249,7 +2250,7 @@ let sonido3D = (() => {
 
 function aplicar3D() {
   audioMGS.setEspacial(sonido3D || R.xr.isPresenting);
-  $("#opt-3d").textContent = "Sonido 3D: " + (sonido3D ? "sí" : R.xr.isPresenting ? "sí (VR)" : "no");
+  $("#opt-3d").textContent = ui("Sonido 3D: ") + (sonido3D ? ui("sí") : R.xr.isPresenting ? ui("sí (VR)") : "no");
 }
 
 $("#opt-3d").onclick = () => {
@@ -2268,18 +2269,18 @@ $("#opt-sonido").onclick = () => {
     localStorage.setItem("sm_sonido", sonidoOn ? "1" : "0");
   } catch {}
   audioMGS.setVolumen(sonidoOn ? .9 : 0);
-  $("#opt-sonido").textContent = "Sonido: " + (sonidoOn ? "si" : "no");
+  $("#opt-sonido").textContent = ui("Sonido: ") + (sonidoOn ? "si" : "no");
   if (sonidoOn) audioMGS.iniciar();
 };
 
 audioMGS.setVolumen(sonidoOn ? .9 : 0);
 
-$("#opt-sonido").textContent = "Sonido: " + (sonidoOn ? "si" : "no");
+$("#opt-sonido").textContent = ui("Sonido: ") + (sonidoOn ? "si" : "no");
 
 function aplicarOpciones(op) {
   if (op.vista !== vista) cambiarVista(op.vista);
   dificultad = op.dificultad;
-  $("#opt-dif").textContent = "Dificultad: " + DIFICULTADES[dificultad];
+  $("#opt-dif").textContent = ui("Dificultad: ") + DIFICULTADES[dificultad];
   inventario.dificultad = dificultad;
   inventario.aplicarMaximos(inventario.nivelHistoria);
   conSombras = op.sombras;
@@ -2287,7 +2288,7 @@ function aplicarOpciones(op) {
   if (op.pantallaCompleta !== undefined) prefPantalla = op.pantallaCompleta;
   sonidoOn = op.sonido;
   audioMGS.setVolumen(sonidoOn ? .9 : 0);
-  $("#opt-sonido").textContent = "Sonido: " + (sonidoOn ? "si" : "no");
+  $("#opt-sonido").textContent = ui("Sonido: ") + (sonidoOn ? "si" : "no");
   rotular();
 }
 
@@ -3070,11 +3071,11 @@ async function construirMuseo() {
   caja(.3, AL, L, -AN / 2, AL / 2, -L / 2 + 2, pared);
   caja(.3, AL, L, AN / 2, AL / 2, -L / 2 + 2, pared);
   caja(AN, AL, .3, 0, AL / 2, 2, pared);
-  const titulo = cartel("SHADOW MOSES", "ARCHIVO DE PERSONAJES", 4);
+  const titulo = cartel("SHADOW MOSES", ui("ARCHIVO DE PERSONAJES"), 4);
   titulo.position.set(0, 3.4, 1.8);
   titulo.rotation.y = Math.PI;
   mundo.add(titulo);
-  const t2 = cartel("SHADOW MOSES", "ARCHIVO DE PERSONAJES", 4);
+  const t2 = cartel("SHADOW MOSES", ui("ARCHIVO DE PERSONAJES"), 4);
   t2.position.set(0, 3.4, 1.84);
   mundo.add(t2);
   const ped = new THREE.MeshStandardMaterial({
@@ -3235,7 +3236,7 @@ function llenarEscenarios() {
     Otros: []
   };
   for (const e of escenarios) {
-    const g = /^s\d/.test(e.id) ? "Juego" : /^d\d/.test(e.id) ? "Cinemáticas" : /^vr/.test(e.id) ? "VR Training" : "Otros";
+    const g = /^s\d/.test(e.id) ? ui("Juego") : /^d\d/.test(e.id) ? ui("Cinemáticas") : /^vr/.test(e.id) ? "VR Training" : "Otros";
     grupos[g].push(e);
   }
   for (const [g, es] of Object.entries(grupos)) {
@@ -3946,9 +3947,9 @@ async function cargarNivel(nv, entrada = null) {
     box.appendChild(l);
   });
   const cRutas = capa("rutas", "Rutas de los guardias", !$("#modo-sigilo").checked);
-  const cParedes = capa("paredes", "Paredes del juego (las del radar)", false);
+  const cParedes = capa("paredes", ui("Paredes del juego (las del radar)"), false);
   const cZonas = capa("zonas", "Zonas / triggers con nombre", false);
-  const cInvis = capa("invisibles", "Actores invisibles (efectos, cámaras, sonidos…)", false);
+  const cInvis = capa("invisibles", ui("Actores invisibles (efectos, cámaras, sonidos…)"), false);
   const cCol = new THREE.Group;
   cCol.name = "colision";
   mundo.add(cCol);
@@ -4606,7 +4607,7 @@ async function cargarNivel(nv, entrada = null) {
     proc: (id, args) => guion.correrProc(id, args)
   });
   juego.ctx.alModo = m => {
-    debug.log("juego", m === "fin" ? "fin de evasión" : [ "normal", "ALERTA", "evasión" ][m]);
+    debug.log("juego", m === "fin" ? "fin de evasión" : [ "normal", ui("ALERTA"), "evasión" ][m]);
     if (m === "fin") audioMGS.finEvasion(); else audioMGS.alerta(m);
     guion.alerta(m);
   };
@@ -4823,7 +4824,7 @@ async function cargarNivel(nv, entrada = null) {
     });
   }
   $("#hud").hidden = false;
-  $("#nivel-info").textContent = `Nivel del juego · ${nv.juego?.estado || ""} · progreso ${nv.juego?.progreso ?? "?"} · ${vis.length} mapa(s) · ` + `${patrullas.length} guardias · ${itemsNivel.length} ítems · ${salidas.length} salidas`;
+  $("#nivel-info").textContent = `${ui("Nivel del juego · ")}${nv.juego?.estado || ""} · progreso ${nv.juego?.progreso ?? "?"} · ${vis.length} mapa(s) · ` + `${patrullas.length} guardias · ${itemsNivel.length} ítems · ${salidas.length} salidas`;
   ayuda();
   precargarSiguientes(nv.id);
   const cad = await cargarCadenas();
@@ -5413,12 +5414,12 @@ const enJuegoReal = () => !!juego && modo === "escenarios";
 
 function alternarVuelo() {
   if (!vuelo && enJuegoReal() && !modoDebug() && !vrCamara) {
-    aviso("El vuelo es del MODO DEBUG (OPCIONES)");
+    aviso(ui("El vuelo es del MODO DEBUG (OPCIONES)"));
     return;
   }
   vuelo = !vuelo;
   vy = 0;
-  $("#esc-vuelo").textContent = "Vuelo: " + (vuelo ? "sí" : "no") + " (F)";
+  $("#esc-vuelo").textContent = ui("Vuelo: ") + (vuelo ? ui("sí") : "no") + " (F)";
 }
 
 const saltoPermitido = () => !enJuegoReal();
@@ -5431,14 +5432,14 @@ function ponerModoDebug(si) {
   } catch {}
   if (!si && vuelo && enJuegoReal() && !vrCamara) alternarVuelo();
   const b = $("#opt-debug");
-  if (b) b.textContent = "Modo debug: " + (si ? "sí" : "no");
-  aviso(si ? "Modo debug: vuelo (F)" : "Modo debug apagado");
+  if (b) b.textContent = ui("Modo debug: ") + (si ? ui("sí") : "no");
+  aviso(si ? ui("Modo debug: vuelo (F)") : ui("Modo debug apagado"));
 }
 
 {
   const b = document.getElementById("opt-debug");
   if (b) {
-    b.textContent = "Modo debug: " + (modoDebug() ? "sí" : "no");
+    b.textContent = ui("Modo debug: ") + (modoDebug() ? ui("sí") : "no");
     b.onclick = () => ponerModoDebug(!modoDebug());
   }
 }
@@ -6884,15 +6885,15 @@ function cambiarVista(v = VISTAS[(VISTAS.indexOf(vista) + 1) % VISTAS.length]) {
     pitch = v === "hombro" ? -.15 : 0;
   }
   terceraVR.saltar = true;
-  $("#opt-vista").textContent = "Vista: " + NOMBRE_VISTA[v];
+  $("#opt-vista").textContent = ui("Vista: ") + NOMBRE_VISTA[v];
   rotuloTriangulo();
   if (armaVista) armaVista.visible = !terceraPersona();
-  aviso("Vista: " + NOMBRE_VISTA[v]);
+  aviso(ui("Vista: ") + NOMBRE_VISTA[v]);
 }
 
 function rotuloTriangulo() {
   const t = document.querySelector('[data-b="triangulo"] small');
-  if (t) t.textContent = vista === "hombro" ? "APUNTAR" : "VISTA";
+  if (t) t.textContent = vista === "hombro" ? ui("APUNTAR") : ui("VISTA");
 }
 
 rotuloTriangulo();
@@ -6997,7 +6998,7 @@ if (TACTIL) {
   addEventListener("pointercancel", finMira);
   $("#panel").classList.add("oculto");
   $("#mostrar").hidden = false;
-  $("#mostrar").textContent = "☰ MENÚ";
+  $("#mostrar").textContent = ui("☰ MENÚ");
   for (const el of [ "#esc-sel", "#museo-entrar", "#esc-caminar" ]) $(el).addEventListener("change", () => {
     $("#panel").classList.add("oculto");
     $("#mostrar").hidden = false;
@@ -7036,8 +7037,8 @@ const fotoOp = (() => {
 
 function pintarFotoOp() {
   const b = $('#cam-botones [data-c="brillo"]'), s = $('#cam-botones [data-c="suave"]');
-  if (b) b.textContent = "BRILLO: " + ajustes.nombre("brillo");
-  if (s) s.textContent = "SUAVE: " + (fotoOp.suave ? "SÍ" : "NO");
+  if (b) b.textContent = ui("BRILLO: ") + ajustes.nombre("brillo");
+  if (s) s.textContent = ui("SUAVE: ") + (fotoOp.suave ? ui("SÍ") : "NO");
 }
 
 function cambiarBrilloFoto() {
@@ -7096,7 +7097,7 @@ function alternarModoCamara() {
   fotoOp.pixelPrevio = texturasPixel.pixel;
   if (fotoOp.suave) texturasPixel.poner(false, false);
   pintarFotoOp();
-  $("#cam-aviso").textContent = TACTIL ? "MODO CÁMARA · palanca = mover · arrastrar = mirar · FOTO / 360 = guardar" : "MODO CÁMARA · O = salir · WASD + mouse · Q/E bajar/subir · Shift/Ctrl rápido/lento · rueda = zoom · B = brillo · T = suave · F = foto 4K · P = foto 360 · Shift+F / Shift+P = 8K";
+  $("#cam-aviso").textContent = TACTIL ? ui("MODO CÁMARA · palanca = mover · arrastrar = mirar · FOTO / 360 = guardar") : ui("MODO CÁMARA · O = salir · WASD + mouse · Q/E bajar/subir · Shift/Ctrl rápido/lento · rueda = zoom · B = brillo · T = suave · F = foto 4K · P = foto 360 · Shift+F / Shift+P = 8K");
   document.body.classList.add("modo-camara");
   document.body.classList.toggle("cam-tactil", TACTIL);
 }
@@ -7180,7 +7181,7 @@ async function fotoModoCamara(tipo, k8 = false) {
   const aviso = $("#cam-aviso"), ayuda = aviso.textContent, volver = ms => setTimeout(() => {
     if (camLibre.activa && !fotoEnCurso) aviso.textContent = ayuda;
   }, ms);
-  aviso.textContent = tipo === "360" ? k8 ? "Sacando la foto 360 en 8K (8192×4096)…" : "Sacando la foto 360 (4096×2048)…" : k8 ? "Sacando la foto 8K (7680×4320)…" : "Sacando la foto (3840×2160)…";
+  aviso.textContent = tipo === "360" ? k8 ? ui("Sacando la foto 360 en 8K (8192×4096)…") : ui("Sacando la foto 360 (4096×2048)…") : k8 ? ui("Sacando la foto 8K (7680×4320)…") : ui("Sacando la foto (3840×2160)…");
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   try {
     const cine = enDemo || demo.ocupada, zonas = cine ? zonasDemo.zonas : zonasAgua;
@@ -7198,9 +7199,9 @@ async function fotoModoCamara(tipo, k8 = false) {
     const f = new Date, dd = n => String(n).padStart(2, "0");
     const nombre = `mgs_${tipo === "360" ? "360_" : ""}${k8 ? "8k_" : ""}${(cine ? "cinematica" : $("#esc-sel").value) || "mgs"}_${f.getFullYear()}${dd(f.getMonth() + 1)}${dd(f.getDate())}_${dd(f.getHours())}${dd(f.getMinutes())}${dd(f.getSeconds())}.jpg`;
     descargar(blob, nombre);
-    aviso.textContent = `Guardada: ${nombre} (${(blob.size / 1e6).toFixed(1)} MB)`;
+    aviso.textContent = `${ui("Guardada: ")}${nombre} (${(blob.size / 1e6).toFixed(1)} MB)`;
   } catch (e) {
-    aviso.textContent = "No se pudo sacar la foto: " + e.message;
+    aviso.textContent = ui("No se pudo sacar la foto: ") + e.message;
     debug.log("error", "foto modo cámara: " + (e.stack || e.message));
   } finally {
     fotoEnCurso = false;
@@ -7266,7 +7267,7 @@ function aplicarTodo() {
   } catch {}
   if (todoArmas && inventario) {
     inventario.darTodo();
-    aviso("Todas las armas e ítems");
+    aviso(ui("Todas las armas e ítems"));
   }
 }
 
@@ -7276,7 +7277,7 @@ function alternarTodo() {
     localStorage.setItem("sm_todo", todoArmas ? "1" : "0");
   } catch {}
   const b = document.getElementById("opt-todo");
-  if (b) b.textContent = "Todas las armas e ítems: " + (todoArmas ? "sí" : "no");
+  if (b) b.textContent = ui("Todas las armas e ítems: ") + (todoArmas ? ui("sí") : "no");
   aplicarTodo();
 }
 
@@ -7285,25 +7286,25 @@ const CONTROLES_QUEST = () => ctl.ayudaQuest();
 {
   const b = document.getElementById("opt-todo");
   if (b) {
-    b.textContent = "Todas las armas e ítems: " + (todoArmas ? "sí" : "no");
+    b.textContent = ui("Todas las armas e ítems: ") + (todoArmas ? ui("sí") : "no");
     b.onclick = () => alternarTodo();
   }
 }
 
 function rotularDesbloqueo() {
   const b = document.getElementById("opt-desbloqueado");
-  if (b) b.textContent = "Todo desbloqueado: " + (todoDesbloqueado() ? "sí" : "no");
+  if (b) b.textContent = ui("Todo desbloqueado: ") + (todoDesbloqueado() ? ui("sí") : "no");
   try {
     todoArmas = localStorage.getItem("sm_todo") === "1";
   } catch {}
   const t = document.getElementById("opt-todo");
-  if (t) t.textContent = "Todas las armas e ítems: " + (todoArmas ? "sí" : "no");
+  if (t) t.textContent = ui("Todas las armas e ítems: ") + (todoArmas ? ui("sí") : "no");
 }
 
 function alternarDesbloqueo() {
   const si = ponerTodoDesbloqueado(!todoDesbloqueado());
   if (si) aplicarTodo();
-  aviso(si ? "Todo desbloqueado: briefing, smoking, Alternate Round, álbum y VR" : "Todo desbloqueado: no");
+  aviso(si ? ui("Todo desbloqueado: briefing, smoking, Alternate Round, álbum y VR") : ui("Todo desbloqueado: no"));
 }
 
 {
@@ -7314,7 +7315,7 @@ function alternarDesbloqueo() {
 
 function rotularPersonaje() {
   const b = document.getElementById("opt-personaje");
-  if (b) b.textContent = "Personaje: " + nombrePersonaje();
+  if (b) b.textContent = ui("Personaje: ") + nombrePersonaje();
 }
 
 async function alternarPersonaje(d = 1) {
@@ -7326,7 +7327,7 @@ async function alternarPersonaje(d = 1) {
       modelo: t.modelo
     }); else desactivarNinja();
   }
-  aviso("Personaje: " + nombrePersonaje());
+  aviso(ui("Personaje: ") + nombrePersonaje());
   ayuda();
 }
 
@@ -7349,14 +7350,14 @@ let vrSentado = leerLS("sm_vrsentado", "0") === "1", vrCineInmersivo = leerLS("s
 let vrCineOjos = leerLS("sm_vrcine_ojos", "0") === "1";
 
 function nombreVrCine() {
-  return vrCineInmersivo ? vrCineOjos ? "OJOS DE SNAKE" : "ADENTRO" : "PANTALLA";
+  return vrCineInmersivo ? vrCineOjos ? ui("OJOS DE SNAKE") : ui("ADENTRO") : ui("PANTALLA");
 }
 
 function ponerVrCine(si) {
   vrCineInmersivo = !!si;
   guardarVR();
   const b = document.getElementById("opt-vrcine");
-  if (b) b.textContent = "Cinemáticas VR: " + nombreVrCine().toLowerCase();
+  if (b) b.textContent = ui("Cinemáticas VR: ") + nombreVrCine().toLowerCase();
 }
 
 function rotarVrCine() {
@@ -7379,15 +7380,15 @@ function rotarVrCine() {
 {
   const b = document.getElementById("opt-vrcine");
   if (b) {
-    b.textContent = "Cinemáticas VR: " + nombreVrCine().toLowerCase();
+    b.textContent = ui("Cinemáticas VR: ") + nombreVrCine().toLowerCase();
     b.onclick = () => rotarVrCine();
   }
 }
 
 function rotularIdioma() {
   const t = document.getElementById("opt-texto"), v = document.getElementById("opt-voz");
-  if (t) t.textContent = "Texto: " + idioma.nombre(idioma.texto).toLowerCase();
-  if (v) v.textContent = "Voces: " + idioma.nombre(idioma.voz).toLowerCase();
+  if (t) t.textContent = ui("Texto: ") + idioma.nombre(idioma.texto).toLowerCase();
+  if (v) v.textContent = ui("Voces: ") + idioma.nombre(idioma.voz).toLowerCase();
 }
 
 {
@@ -7448,8 +7449,8 @@ function ponerAjuste(k, v) {
 
 function rotularAjustes() {
   const a = document.getElementById("opt-retruco"), b = document.getElementById("opt-campbell");
-  if (a) a.textContent = "Gesto contra Mantis: " + (AJ.cruce ? "sí" : "no");
-  if (b) b.textContent = "Ayuda de Campbell: " + (AJ.campbell ? "sí" : "no");
+  if (a) a.textContent = ui("Gesto contra Mantis: ") + (AJ.cruce ? ui("sí") : "no");
+  if (b) b.textContent = ui("Ayuda de Campbell: ") + (AJ.campbell ? ui("sí") : "no");
 }
 
 {
@@ -7471,12 +7472,12 @@ function menuAjustesVR(volver) {
     accion: () => cambiar(1),
     cierra: false
   });
-  return [ op(() => `MARGEN DE LA STINGER: ${AJ.stinger === 1 ? "COMO EL ORIGINAL" : "X" + AJ.stinger}`, d => ponerAjuste("stinger", paso([ 1, 2, 3, 5 ], AJ.stinger, d))), op(() => `CRUZAR LOS CONTROLES (MANTIS): ${AJ.cruce ? AJ.cruce + " S" : "NO"}`, d => ponerAjuste("cruce", paso([ 0, 1, 2, 3 ], AJ.cruce, d))), op(() => `AYUDA DE CAMPBELL: ${AJ.campbell ? "SI" : "NO"}`, () => ponerAjuste("campbell", AJ.campbell ? 0 : 1)), op(() => `GOLPE CON LA MANO: ${{
-    1.6: "SUAVE",
+  return [ op(() => `${ui("MARGEN DE LA STINGER: ")}${AJ.stinger === 1 ? ui("COMO EL ORIGINAL") : "X" + AJ.stinger}`, d => ponerAjuste("stinger", paso([ 1, 2, 3, 5 ], AJ.stinger, d))), op(() => `${ui("CRUZAR LOS CONTROLES (MANTIS): ")}${AJ.cruce ? AJ.cruce + " S" : "NO"}`, d => ponerAjuste("cruce", paso([ 0, 1, 2, 3 ], AJ.cruce, d))), op(() => `${ui("AYUDA DE CAMPBELL: ")}${AJ.campbell ? ui("SI") : "NO"}`, () => ponerAjuste("campbell", AJ.campbell ? 0 : 1)), op(() => `${ui("GOLPE CON LA MANO: ")}${{
+    1.6: ui("SUAVE"),
     2.4: "NORMAL",
-    3.2: "FUERTE"
-  }[AJ.golpe] ?? AJ.golpe}`, d => ponerAjuste("golpe", paso([ 1.6, 2.4, 3.2 ], AJ.golpe, d))), op(() => `CUERPO VISIBLE, HACIA ATRAS: ${Math.round(AJ.cuerpo * 100)} CM`, d => ponerAjuste("cuerpo", paso([ 0, .06, .12, .2, .3, .4 ], AJ.cuerpo, d))), op(() => `TAMANO DE LA VENTANA DE MIRA: ${Math.round(AJ.mira * 100)}%`, d => ponerAjuste("mira", paso([ .75, 1, 1.25, 1.5 ], AJ.mira, d))), {
-    texto: "RESTAURAR AJUSTES",
+    3.2: ui("FUERTE")
+  }[AJ.golpe] ?? AJ.golpe}`, d => ponerAjuste("golpe", paso([ 1.6, 2.4, 3.2 ], AJ.golpe, d))), op(() => `${ui("CUERPO VISIBLE, HACIA ATRAS: ")}${Math.round(AJ.cuerpo * 100)} CM`, d => ponerAjuste("cuerpo", paso([ 0, .06, .12, .2, .3, .4 ], AJ.cuerpo, d))), op(() => `${ui("TAMANO DE LA VENTANA DE MIRA: ")}${Math.round(AJ.mira * 100)}%`, d => ponerAjuste("mira", paso([ .75, 1, 1.25, 1.5 ], AJ.mira, d))), {
+    texto: ui("RESTAURAR AJUSTES"),
     accion: () => {
       for (const [k, v] of Object.entries(AJUSTES_FABRICA)) ponerAjuste(k, v);
     },
@@ -7664,14 +7665,14 @@ function ponerPuerto2(si) {
     localStorage.setItem("sm_puerto2", si ? "1" : "0");
   } catch {}
   const b = document.getElementById("opt-puerto2");
-  if (b) b.textContent = "Mando: puerto " + (si ? 2 : 1);
+  if (b) b.textContent = ui("Mando: puerto ") + (si ? 2 : 1);
 }
 
 function retrucoMantis() {
   if (!peleaMantis()) return;
   const si = !puerto2Activo();
   ponerPuerto2(si);
-  aviso("MANDO EN EL PUERTO " + (si ? 2 : 1));
+  aviso(ui("MANDO EN EL PUERTO ") + (si ? 2 : 1));
 }
 
 const ES_RETRUCO = /^es/i.test(navigator.language || "");
@@ -7684,10 +7685,10 @@ const pistaMeryl = new PistaMeryl({
 });
 
 const PISTAS_RETRUCO = {
-  casco: [ "CAMPBELL: ¡Cruzá los controles, Snake!", "CAMPBELL: Cross your controllers, Snake!" ],
-  celular: [ "CAMPBELL: ¡Dá vuelta el celular, Snake!", "CAMPBELL: Turn your phone upside down, Snake!" ],
-  teclado: [ "CAMPBELL: ¡Cambiá de mando: WASD o flechas!", "CAMPBELL: Switch controls: WASD or arrows!" ],
-  joystick: [ "CAMPBELL: ¡Cambiá de mando, Snake!", "CAMPBELL: Switch controllers, Snake!" ]
+  casco: [ ui("CAMPBELL: ¡Cruzá los controles, Snake!"), "CAMPBELL: Cross your controllers, Snake!" ],
+  celular: [ ui("CAMPBELL: ¡Dá vuelta el celular, Snake!"), "CAMPBELL: Turn your phone upside down, Snake!" ],
+  teclado: [ ui("CAMPBELL: ¡Cambiá de mando: WASD o flechas!"), "CAMPBELL: Switch controls: WASD or arrows!" ],
+  joystick: [ ui("CAMPBELL: ¡Cambiá de mando, Snake!"), "CAMPBELL: Switch controllers, Snake!" ]
 };
 
 const retruco = new RetrucoMantis({
@@ -7700,7 +7701,7 @@ const retruco = new RetrucoMantis({
   lograr: (j, mando) => {
     ponerPuerto2(true);
     if (mando > 0) ctl.preferirMando(mando);
-    aviso(ES_RETRUCO ? "MANTIS: ¡No puedo leerte!" : "MANTIS: I can't read you!", 3e3);
+    aviso(ES_RETRUCO ? ui("MANTIS: ¡No puedo leerte!") : "MANTIS: I can't read you!", 3e3);
     ctl.vibrar("leve");
     try {
       j.quejido?.();
@@ -7774,7 +7775,7 @@ function calibrarAltura() {
       debug.log("aviso", "altura VR: " + e.message);
     }
   });
-  aviso(vrSentado ? "Modo sentado: altura ajustada" : "Modo parado");
+  aviso(vrSentado ? ui("Modo sentado: altura ajustada") : ui("Modo parado"));
 }
 
 function preguntarPosturaVR() {
@@ -7786,10 +7787,10 @@ function preguntarPosturaVR() {
     calibrarAltura();
   };
   paneles.submenu([ {
-    texto: "JUEGO PARADO",
+    texto: ui("JUEGO PARADO"),
     accion: () => elegir(false)
   }, {
-    texto: "JUEGO SENTADO",
+    texto: ui("JUEGO SENTADO"),
     accion: () => elegir(true)
   } ]);
   try {
@@ -8127,7 +8128,7 @@ function alternarCamaraVR() {
     vuelo = vrCamara.vuelo;
     vy = 0;
     vrCamara = null;
-    aviso("Modo Cámara: fin");
+    aviso(ui("Modo Cámara: fin"));
     return;
   }
   if (!R.xr.isPresenting || !juego || modo !== "escenarios" || enDemo || demo.ocupada || codec.abierto) return;
@@ -8138,7 +8139,7 @@ function alternarCamaraVR() {
   };
   vuelo = true;
   vy = 0;
-  aviso(`Modo Cámara: el juego está quieto. Volá con la palanca (${ctl.botonQuestDe("start") || "START"}: salir)`);
+  aviso(`${ui("Modo Cámara: el juego está quieto. Volá con la palanca (")}${ctl.botonQuestDe("start") || "START"}${ui(": salir)")}`);
 }
 
 let cuadroPausa = 0;
@@ -8154,12 +8155,12 @@ const filtroPantalla = new FiltroPantalla(R, {
 {
   const b = document.getElementById("opt-filtro");
   const rot = () => {
-    if (b) b.textContent = "Filtro: " + NOMBRES_FILTRO[filtroPantalla.modo];
+    if (b) b.textContent = ui("Filtro: ") + NOMBRES_FILTRO[filtroPantalla.modo];
   };
   rot();
   filtroPantalla.alCambiar(m => {
     rot();
-    aviso("Filtro: " + NOMBRES_FILTRO[m] + (R.xr.isPresenting && m !== "ninguno" ? " (en el casco no se usa)" : ""));
+    aviso(ui("Filtro: ") + NOMBRES_FILTRO[m] + (R.xr.isPresenting && m !== "ninguno" ? " (en el casco no se usa)" : ""));
   });
   if (b) b.onclick = () => filtroPantalla.siguiente();
 }
@@ -8305,12 +8306,12 @@ R.setAnimationLoop(() => {
     {
       const el = $("#cargando");
       if (demo.estado === "cargando") {
-        el.textContent = `Cargando cinemática… ${Math.round((demo.progreso || 0) * 100)} %`;
+        el.textContent = `${ui("Cargando cinemática… ")}${Math.round((demo.progreso || 0) * 100)} %`;
         el.style.display = "block";
         el.dataset.cine = "1";
       } else if (el.dataset.cine) {
         delete el.dataset.cine;
-        el.textContent = "Cargando…";
+        el.textContent = ui("Cargando…");
         el.style.display = pendientes > 0 && !cargaNivel ? "block" : "none";
       }
     }
@@ -8714,15 +8715,15 @@ paneles.on("boton", (b, abajo) => {
   const Q = ctl.quest, sinTildes = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
   const pct = v => Math.round(v * 100) + "%";
   const ACC_VR = {
-    cuadrado: "DISPARAR",
+    cuadrado: ui("DISPARAR"),
     circulo: "GOLPE / ACCION",
-    cruz: "AGACHARSE / VOLVER",
-    triangulo: "TRIANGULO",
-    L2: "ITEMS (MANTENER)",
-    R2: "ARMAS (MANTENER)",
-    L1: "SACAR / GUARDAR ITEM",
-    R1: "SACAR / GUARDAR ARMA",
-    start: "MENU / PAUSA",
+    cruz: ui("AGACHARSE / VOLVER"),
+    triangulo: ui("TRIANGULO"),
+    L2: ui("ITEMS (MANTENER)"),
+    R2: ui("ARMAS (MANTENER)"),
+    L1: ui("SACAR / GUARDAR ITEM"),
+    R1: ui("SACAR / GUARDAR ARMA"),
+    start: ui("MENU / PAUSA"),
     select: "CODEC"
   };
   const opcion = (texto, cambiar) => ({
@@ -8733,27 +8734,27 @@ paneles.on("boton", (b, abajo) => {
     cierra: false
   });
   const volverControles = {
-    texto: "< VOLVER",
+    texto: ui("< VOLVER"),
     volver: true,
     accion: () => paneles.submenu(menuControlesVR()),
     cierra: false
   };
   function menuBotonesVR() {
-    tituloVR = "BOTONES DEL TOUCH";
-    return [ ...ctl.BOTONES_QUEST.map(b => opcion(() => `${sinTildes(b.nombre).replace(/\.$/, "")}: ${ACC_VR[ctl.accionQuest(b.lado, b.i)] ?? "NADA"}`, d => {
-      tituloVR = ctl.rotarQuest(b.lado, b.i, d) ? "BOTONES DEL TOUCH" : "START TIENE QUE QUEDAR EN UN BOTON";
+    tituloVR = ui("BOTONES DEL TOUCH");
+    return [ ...ctl.BOTONES_QUEST.map(b => opcion(() => `${sinTildes(b.nombre).replace(/\.$/, "")}: ${ACC_VR[ctl.accionQuest(b.lado, b.i)] ?? ui("NADA")}`, d => {
+      tituloVR = ctl.rotarQuest(b.lado, b.i, d) ? ui("BOTONES DEL TOUCH") : ui("START TIENE QUE QUEDAR EN UN BOTON");
     })), {
-      texto: "RESTAURAR BOTONES",
+      texto: ui("RESTAURAR BOTONES"),
       accion: () => ctl.restaurarBotonesQuest(),
       cierra: false
     }, volverControles ];
   }
   function menuControlesVR() {
-    tituloVR = "CONTROLES";
+    tituloVR = ui("CONTROLES");
     return [ {
-      texto: "VER LOS CONTROLES",
+      texto: ui("VER LOS CONTROLES"),
       accion: () => {
-        tituloVR = "CONTROLES ACTUALES";
+        tituloVR = ui("CONTROLES ACTUALES");
         paneles.submenu([ ...CONTROLES_QUEST().map(t => ({
           texto: t,
           cierra: false
@@ -8764,37 +8765,37 @@ paneles.on("boton", (b, abajo) => {
       },
       cierra: false
     }, {
-      texto: "BOTONES DEL TOUCH",
+      texto: ui("BOTONES DEL TOUCH"),
       accion: () => paneles.submenu(menuBotonesVR()),
       cierra: false
     }, {
-      texto: "AJUSTES FINOS",
+      texto: ui("AJUSTES FINOS"),
       accion: () => {
-        tituloVR = "AJUSTES FINOS";
+        tituloVR = ui("AJUSTES FINOS");
         paneles.submenu(menuAjustesVR(volverControles));
       },
       cierra: false
-    }, opcion(() => "GIRO: " + (Q.giro === "suave" ? "SUAVE" : "POR SALTOS"), () => ctl.ponerQuest("giro", Q.giro === "suave" ? "saltos" : "suave")), opcion(() => Q.giro === "suave" ? `VELOCIDAD DEL GIRO: ${Q.velGiro} GRADOS/S` : `ANGULO DEL GIRO: ${Q.angulo} GRADOS`, d => Q.giro === "suave" ? ctl.ponerQuest("velGiro", ctl.pasoLista(ctl.VELOCIDADES_GIRO, Q.velGiro, d, true)) : ctl.ponerQuest("angulo", ctl.pasoLista(ctl.ANGULOS_GIRO, Q.angulo, d, true))), opcion(() => "ZONA MUERTA: " + pct(Q.zonaMuerta), d => ctl.ponerQuest("zonaMuerta", ctl.pasoLista(ctl.ZONAS_MUERTAS, Q.zonaMuerta, d, true))), opcion(() => "MANO HABIL: " + (Q.zurdo ? "ZURDO" : "DIESTRO"), () => ctl.ponerQuest("zurdo", !Q.zurdo)), opcion(() => "MANOS: " + (vrManosSnake ? "DE SNAKE" : "CONTROL"), () => {
+    }, opcion(() => ui("GIRO: ") + (Q.giro === "suave" ? ui("SUAVE") : ui("POR SALTOS")), () => ctl.ponerQuest("giro", Q.giro === "suave" ? "saltos" : "suave")), opcion(() => Q.giro === "suave" ? `${ui("VELOCIDAD DEL GIRO: ")}${Q.velGiro} GRADOS/S` : `${ui("ANGULO DEL GIRO: ")}${Q.angulo} GRADOS`, d => Q.giro === "suave" ? ctl.ponerQuest("velGiro", ctl.pasoLista(ctl.VELOCIDADES_GIRO, Q.velGiro, d, true)) : ctl.ponerQuest("angulo", ctl.pasoLista(ctl.ANGULOS_GIRO, Q.angulo, d, true))), opcion(() => ui("ZONA MUERTA: ") + pct(Q.zonaMuerta), d => ctl.ponerQuest("zonaMuerta", ctl.pasoLista(ctl.ZONAS_MUERTAS, Q.zonaMuerta, d, true))), opcion(() => ui("MANO HABIL: ") + (Q.zurdo ? ui("ZURDO") : ui("DIESTRO")), () => ctl.ponerQuest("zurdo", !Q.zurdo)), opcion(() => ui("MANOS: ") + (vrManosSnake ? ui("DE SNAKE") : ui("CONTROL")), () => {
       vrManosSnake = !vrManosSnake;
       guardarExtraVR("sm_vrmanos", vrManosSnake);
-    }), opcion(() => "CUERPO VISIBLE: " + (vrCuerpoVisible ? "SI" : "NO"), () => {
+    }), opcion(() => ui("CUERPO VISIBLE: ") + (vrCuerpoVisible ? ui("SI") : "NO"), () => {
       vrCuerpoVisible = !vrCuerpoVisible;
       guardarExtraVR("sm_vrcuerpo", vrCuerpoVisible);
-    }), opcion(() => "GOLPE CON LA MANO: " + (vrGolpeMano ? "SI" : "NO"), () => {
+    }), opcion(() => ui("GOLPE CON LA MANO: ") + (vrGolpeMano ? ui("SI") : "NO"), () => {
       vrGolpeMano = !vrGolpeMano;
       guardarExtraVR("sm_vrgolpe", vrGolpeMano);
-    }), opcion(() => "CONTROLES DE TANQUE: " + (vrTanque ? "SI" : "NO"), () => {
+    }), opcion(() => ui("CONTROLES DE TANQUE: ") + (vrTanque ? ui("SI") : "NO"), () => {
       vrTanque = !vrTanque;
       guardarExtraVR("sm_vrtanque", vrTanque);
-    }), opcion(() => "MANDO: PUERTO " + (puerto2Activo() ? 2 : 1), () => ponerPuerto2(!puerto2Activo())), opcion(() => "MOVERSE HACIA: " + (Q.dir === "control" ? "EL CONTROL" : "LA MIRADA"), () => ctl.ponerQuest("dir", Q.dir === "control" ? "mirada" : "control")), opcion(() => "VIBRACION: " + (Q.vibra > 0 ? pct(Q.vibra) : "NO"), d => {
+    }), opcion(() => ui("MANDO: PUERTO ") + (puerto2Activo() ? 2 : 1), () => ponerPuerto2(!puerto2Activo())), opcion(() => ui("MOVERSE HACIA: ") + (Q.dir === "control" ? ui("EL CONTROL") : ui("LA MIRADA")), () => ctl.ponerQuest("dir", Q.dir === "control" ? "mirada" : "control")), opcion(() => ui("VIBRACION: ") + (Q.vibra > 0 ? pct(Q.vibra) : "NO"), d => {
       ctl.ponerQuest("vibra", ctl.pasoLista(ctl.VIBRAS_QUEST, Q.vibra, d, true));
       ctl.vibrar("leve");
     }), {
-      texto: "RESTAURAR POR DEFECTO",
+      texto: ui("RESTAURAR POR DEFECTO"),
       accion: () => ctl.restaurarQuest(),
       cierra: false
     }, {
-      texto: "< VOLVER",
+      texto: ui("< VOLVER"),
       volver: true,
       accion: () => {
         if (desdeTitulo) paneles.cerrarMenu(); else {
@@ -8821,7 +8822,7 @@ paneles.on("boton", (b, abajo) => {
       return tituloVR;
     },
     se: id => audioMGS.se(id),
-    pie: () => `${sinTildes(ctl.botonQuestDe("circulo") || "O").replace(/\.$/, "")} ELEGIR   < > CAMBIAR   ${sinTildes(ctl.botonQuestDe("cruz") || "X").replace(/\.$/, "")} VOLVER`,
+    pie: () => `${sinTildes(ctl.botonQuestDe("circulo") || "O").replace(/\.$/, "")}${ui(" ELEGIR   < > CAMBIAR   ")}${sinTildes(ctl.botonQuestDe("cruz") || "X").replace(/\.$/, "")}${ui(" VOLVER")}`,
     alCerrar: () => {
       tituloVR = "MENU";
       desdeTitulo = false;
@@ -8847,19 +8848,19 @@ paneles.on("boton", (b, abajo) => {
       const enMisiones = misionesVR.activo, menuMisiones = enMisiones && misionesVR.estado === "menu";
       const enEscenario = modo === "escenarios" && !menuMisiones, hayJuego = !!juego && enEscenario;
       return [ {
-        texto: "CONTINUAR"
+        texto: ui("CONTINUAR")
       }, enEscenario ? {
-        texto: () => "CAMARA: " + {
-          primera: "PRIMERA PERSONA",
-          hombro: "TERCERA PERSONA",
-          arriba: "ORIGINAL (PANTALLA)"
+        texto: () => ui("CAMARA: ") + {
+          primera: ui("PRIMERA PERSONA"),
+          hombro: ui("TERCERA PERSONA"),
+          arriba: ui("ORIGINAL (PANTALLA)")
         }[vista],
         izq: () => cambiarVista(VISTAS[(VISTAS.indexOf(vista) + 2) % 3]),
         der: () => cambiarVista(),
         accion: () => cambiarVista(),
         cierra: false
       } : null, modo === "escenarios" && !enMisiones && !partida && ops.length ? {
-        texto: () => "ESCENARIO " + nombreEsc(escVR),
+        texto: () => ui("ESCENARIO ") + nombreEsc(escVR),
         izq: () => moverEsc(-1),
         der: () => moverEsc(1),
         accion: () => {
@@ -8867,7 +8868,7 @@ paneles.on("boton", (b, abajo) => {
           S.dispatchEvent(new Event("change"));
         }
       } : null, modo === "catalogo" && !enMisiones && objVR ? {
-        texto: () => "OBJETO " + nombreLindo(objVR.nombre),
+        texto: () => ui("OBJETO ") + nombreLindo(objVR.nombre),
         izq: () => moverObj(-1),
         der: () => moverObj(1),
         accion: () => {
@@ -8875,25 +8876,25 @@ paneles.on("boton", (b, abajo) => {
           verModelo(objVR);
         }
       } : null, modo === "museo" && !enMisiones ? {
-        texto: () => "TODOS LOS PERSONAJES: " + ($("#museo-todos").checked ? "SI" : "NO"),
+        texto: () => ui("TODOS LOS PERSONAJES: ") + ($("#museo-todos").checked ? ui("SI") : "NO"),
         accion: () => {
           $("#museo-todos").checked = !$("#museo-todos").checked;
           construirMuseo();
         }
       } : null, !menuMisiones ? {
-        texto: () => "LUZ: " + (luzOriginal ? "ORIGINAL" : "MODERNA"),
+        texto: () => ui("LUZ: ") + (luzOriginal ? "ORIGINAL" : ui("MODERNA")),
         accion: () => alternarLuz(),
         cierra: false
       } : null, enEscenario ? {
-        texto: () => "COMPARAR ORIGINAL/MEJORADO: " + (comparador.alterna ? "ALTERNANDO" : "NO"),
+        texto: () => "COMPARAR ORIGINAL/MEJORADO: " + (comparador.alterna ? ui("ALTERNANDO") : "NO"),
         accion: () => alternarComparadorVR(),
         cierra: false
       } : null, !menuMisiones ? {
-        texto: () => "TEXTURAS: " + (texturasPixel.pixel ? "PIXELADAS (ORIGINAL)" : "SUAVIZADAS"),
+        texto: () => ui("TEXTURAS: ") + (texturasPixel.pixel ? "PIXELADAS (ORIGINAL)" : ui("SUAVIZADAS")),
         accion: () => texturasPixel.alternar(),
         cierra: false
       } : null, !menuMisiones ? {
-        texto: () => "POLIGONOS: " + (normalesSuaves.suaves ? "SUAVES" : "ORIGINALES"),
+        texto: () => ui("POLIGONOS: ") + (normalesSuaves.suaves ? ui("SUAVES") : ui("ORIGINALES")),
         accion: () => {
           normalesSuaves.alternar();
           rotularImagen();
@@ -8906,28 +8907,28 @@ paneles.on("boton", (b, abajo) => {
         accion: () => cambiarAjuste(k, 1, true),
         cierra: false
       })), hayJuego ? {
-        texto: () => "TODAS LAS ARMAS E ITEMS: " + (todoArmas ? "SI" : "NO"),
+        texto: () => ui("TODAS LAS ARMAS E ITEMS: ") + (todoArmas ? ui("SI") : "NO"),
         accion: () => alternarTodo(),
         cierra: false
       } : null, {
-        texto: () => "TODO DESBLOQUEADO: " + (todoDesbloqueado() ? "SI" : "NO"),
+        texto: () => ui("TODO DESBLOQUEADO: ") + (todoDesbloqueado() ? ui("SI") : "NO"),
         accion: () => alternarDesbloqueo(),
         cierra: false
       }, !menuMisiones ? {
-        texto: () => "PERSONAJE: " + nombrePersonaje(true),
+        texto: () => ui("PERSONAJE: ") + nombrePersonaje(true),
         izq: () => alternarPersonaje(-1),
         der: () => alternarPersonaje(1),
         accion: () => alternarPersonaje(1),
         cierra: false
       } : null, hayJuego ? {
-        texto: () => "RADAR: " + (vrRadarGira ? "GIRA CONMIGO" : "NORTE ARRIBA"),
+        texto: () => "RADAR: " + (vrRadarGira ? ui("GIRA CONMIGO") : ui("NORTE ARRIBA")),
         accion: () => {
           vrRadarGira = !vrRadarGira;
           guardarVR();
         },
         cierra: false
       } : null, {
-        texto: () => "POSICION: " + (vrSentado ? "SENTADO" : "PARADO"),
+        texto: () => ui("POSICION: ") + (vrSentado ? ui("SENTADO") : ui("PARADO")),
         accion: () => {
           vrSentado = !vrSentado;
           guardarVR();
@@ -8935,63 +8936,63 @@ paneles.on("boton", (b, abajo) => {
         },
         cierra: false
       }, {
-        texto: "RECENTRAR ALTURA",
+        texto: ui("RECENTRAR ALTURA"),
         accion: () => calibrarAltura(),
         cierra: false
       }, hayJuego ? {
-        texto: () => vrCamara ? "SALIR DEL MODO CAMARA" : "MODO CAMARA (VOLAR LIBRE)",
+        texto: () => vrCamara ? ui("SALIR DEL MODO CAMARA") : ui("MODO CAMARA (VOLAR LIBRE)"),
         accion: () => alternarCamaraVR()
       } : null, {
-        texto: () => "CINEMATICAS VR: " + nombreVrCine(),
+        texto: () => ui("CINEMATICAS VR: ") + nombreVrCine(),
         accion: () => rotarVrCine(),
         cierra: false
       }, {
-        texto: () => "CALIDAD DEL CASCO: " + calidadCasco.nombre(),
+        texto: () => ui("CALIDAD DEL CASCO: ") + calidadCasco.nombre(),
         izq: () => calidadCasco.rotar(-1),
         der: () => calidadCasco.rotar(1),
         accion: () => calidadCasco.rotar(1),
         cierra: false
       }, {
-        texto: () => "FRECUENCIA DEL CASCO: " + frecuenciaCasco.nombre(),
+        texto: () => ui("FRECUENCIA DEL CASCO: ") + frecuenciaCasco.nombre(),
         izq: () => frecuenciaCasco.rotar(-1),
         der: () => frecuenciaCasco.rotar(1),
         accion: () => frecuenciaCasco.rotar(1),
         cierra: false
       }, {
-        texto: () => "TEXTO: " + idioma.nombre(idioma.texto),
+        texto: () => ui("TEXTO: ") + idioma.nombre(idioma.texto),
         izq: () => idioma.rotar("texto", -1),
         der: () => idioma.rotar("texto", 1),
         accion: () => idioma.rotar("texto", 1),
         cierra: false
       }, {
-        texto: () => "IDIOMA DE VOZ: " + idioma.nombre(idioma.voz),
+        texto: () => ui("IDIOMA DE VOZ: ") + idioma.nombre(idioma.voz),
         izq: () => idioma.rotar("voz", -1),
         der: () => idioma.rotar("voz", 1),
         accion: () => idioma.rotar("voz", 1),
         cierra: false
       }, {
-        texto: () => "SUBTITULOS (CAPTION): " + (caption.on ? "SI" : "NO"),
+        texto: () => "SUBTITULOS (CAPTION): " + (caption.on ? ui("SI") : "NO"),
         accion: () => {
           caption.poner();
           rotularOpcionOriginal();
         },
         cierra: false
       }, {
-        texto: () => "SONIDO: " + (audioMGS.mono ? "MONO" : "ESTEREO"),
+        texto: () => ui("SONIDO: ") + (audioMGS.mono ? "MONO" : ui("ESTEREO")),
         accion: () => {
           audioMGS.setMono(!audioMGS.mono);
           rotularOpcionOriginal();
         },
         cierra: false
       }, {
-        texto: "CONTROLES (BOTONES, GIRO, MANO...)",
+        texto: ui("CONTROLES (BOTONES, GIRO, MANO...)"),
         accion: () => paneles.submenu(menuControlesVR()),
         cierra: false
       }, {
-        texto: "VOLVER AL TITULO",
+        texto: ui("VOLVER AL TITULO"),
         accion: () => mostrarTitulo("menu")
       }, {
-        texto: "SALIR DE VR",
+        texto: ui("SALIR DE VR"),
         accion: () => R.xr.getSession()?.end()
       } ];
     }
@@ -9451,7 +9452,7 @@ Object.assign(window.__mgs, {
 window.__mgs.extrasVR = {
   ajustes: AJ,
   menuAjustes: () => menuAjustesVR({
-    texto: "< VOLVER",
+    texto: ui("< VOLVER"),
     cierra: false
   }),
   ventanaMira: ventanaMira,

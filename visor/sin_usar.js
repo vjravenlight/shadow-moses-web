@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import * as THREE from "three";
 
@@ -91,7 +92,7 @@ async function mostrar(m, i) {
     encuadrar(actual);
   }
   document.querySelectorAll(".tarjeta").forEach((t, k) => t.classList.toggle("sel", k === i));
-  $("#ficha").innerHTML = `<b>${m.nombre}</b> · código #${m.codigo} · ${m.categoria} · ${m.piezas ?? "?"} pieza(s), ${m.caras ?? "?"} caras · ${(m.ancho ?? 0).toFixed(2)} × ${(m.alto ?? 0).toFixed(2)} m<br>` + `Está en el caché de: ${(m.escenarios || []).join(", ")}. Ningún guion, cinemática ni código del juego lo nombra.` + (o ? "" : " (sin modelo exportado)");
+  $("#ficha").innerHTML = `<b>${m.nombre}${ui("</b> · código #")}${m.codigo} · ${m.categoria} · ${m.piezas ?? "?"} pieza(s), ${m.caras ?? "?"} caras · ${(m.ancho ?? 0).toFixed(2)} × ${(m.alto ?? 0).toFixed(2)} m<br>` + `${ui("Está en el caché de: ")}${(m.escenarios || []).join(", ")}${ui(". Ningún guion, cinemática ni código del juego lo nombra.")}` + (o ? "" : " (sin modelo exportado)");
 }
 
 function tamano() {
@@ -181,7 +182,7 @@ async function escucharVoz(v, el) {
     subtitulos: !v.japones
   });
   if (sonando === el) marcar(null);
-  if (!ok) el.querySelector(".t")?.append(" (no se encontró el audio: python tools/sin_usar_export.py)");
+  if (!ok) el.querySelector(".t")?.append(ui(" (no se encontró el audio: python tools/sin_usar_export.py)"));
 }
 
 async function tocarMusica(m, el, b) {
@@ -223,7 +224,7 @@ function armarSonido(datos) {
   $("#sonido").hidden = false;
   const C = datos.cuenta || {};
   const ll = datos.llamadas || [];
-  $("#nota-llamadas").textContent = `${ll.length} de las ${C.llamadas} llamadas de RADIO.DAT no las hace ningún guion de los dos discos (ni sus procs ni sus trampas): ` + `nadie las pone en una frecuencia (radio -b/-o) ni las dispara (radio -c). Se escuchan en el códec, con sus caras y subtítulos. ` + `Las que no tienen voz en el disco avanzan con ○ / Enter.`;
+  $("#nota-llamadas").textContent = `${ll.length} de las ${C.llamadas}${ui(" llamadas de RADIO.DAT no las hace ningún guion de los dos discos (ni sus procs ni sus trampas): ")}` + `${ui("nadie las pone en una frecuencia (radio -b/-o) ni las dispara (radio -c). Se escuchan en el códec, con sus caras y subtítulos. ")}` + `${ui("Las que no tienen voz en el disco avanzan con ○ / Enter.")}`;
   for (const c of ll) {
     const el = tarjeta("doc", []);
     const cab = document.createElement("div");
@@ -232,7 +233,7 @@ function armarSonido(datos) {
     b.textContent = `${freqTxt(c.freq)} · ${c.quien.join(", ")}`;
     cab.append(b);
     const s = document.createElement("span");
-    s.textContent = c.seg ? `${c.seg} s` : `${c.lineas} línea(s)`;
+    s.textContent = c.seg ? `${c.seg} s` : `${c.lineas}${ui(" línea(s)")}`;
     cab.append(s);
     el.append(cab);
     for (const t of c.texto) {
@@ -242,7 +243,7 @@ function armarSonido(datos) {
       el.append(p);
     }
     const extra = [];
-    if (c.otra_version_de?.length) extra.push(`Otra versión de una llamada que sí se usa (${c.otra_version_de.join(", ")}).`);
+    if (c.otra_version_de?.length) extra.push(`${ui("Otra versión de una llamada que sí se usa (")}${c.otra_version_de.join(", ")}).`);
     if (c.duda) extra.push("Dudosa: " + c.duda + ".");
     for (const x of extra) {
       const p = document.createElement("div");
@@ -261,8 +262,8 @@ function armarSonido(datos) {
   }
   const vs = datos.voces || [];
   const seguras = vs.filter(v => !v.duda), dudosas = vs.filter(v => v.duda);
-  $("#nota-voces").textContent = `${vs.length} voces de VOX.DAT (de ${C.streams} en los dos discos) sólo figuran en la tabla del SOUND TEST: ninguna llamada usada, ` + `ningún sound -v/-g, ningún actor ni el código las piden. ${seguras.length} seguras y ${dudosas.length} dudosas (en amarillo). ` + `${C.solo_llamadas_sin_usar || 0} más sólo las usan las llamadas sin usar de arriba. Un clic para escuchar.`;
-  const filtros = [ [ "TODAS", () => true ], [ "SEGURAS", v => !v.duda ], [ "DUDOSAS", v => !!v.duda ], [ "DISCO 1", v => v.discos.includes(1) ], [ "DISCO 2", v => v.discos.includes(2) ] ];
+  $("#nota-voces").textContent = `${vs.length}${ui(" voces de VOX.DAT (de ")}${C.streams}${ui(" en los dos discos) sólo figuran en la tabla del SOUND TEST: ninguna llamada usada, ")}` + `${ui("ningún sound -v/-g, ningún actor ni el código las piden. ")}${seguras.length} seguras y ${dudosas.length} dudosas (en amarillo). ` + `${C.solo_llamadas_sin_usar || 0}${ui(" más sólo las usan las llamadas sin usar de arriba. Un clic para escuchar.")}`;
+  const filtros = [ [ ui("TODAS"), () => true ], [ "SEGURAS", v => !v.duda ], [ "DUDOSAS", v => !!v.duda ], [ "DISCO 1", v => v.discos.includes(1) ], [ "DISCO 2", v => v.discos.includes(2) ] ];
   const pintar = f => {
     $("#voces").textContent = "";
     for (const v of vs.filter(f)) {
@@ -286,7 +287,7 @@ function armarSonido(datos) {
   const mu = datos.musica || [];
   $("#nota-musica").textContent = mu.length ? `${mu.length} de las ${C.canciones} canciones de los .mdx de los escenarios no las pide ningún guion que carga ese .mdx ` + `(sound -b/-s/-x) ni el código del escenario. Son dudosas: un actor puede pedir una canción por su número.` : "Todas las canciones las pide algún guion.";
   for (const m of mu) {
-    const el = tarjeta("doc", [ [ "b", "", `${m.mdx}.mdx · canción ${m.n}` ], [ "div", "linea", `Escenarios: ${m.escenarios.join(", ")}. Los guiones piden ${m.pedidas.join(", ") || "ninguna"}.` ], [ "div", "duda", "Dudosa: " + m.duda + "." ] ]);
+    const el = tarjeta("doc", [ [ "b", "", `${m.mdx}${ui(".mdx · canción ")}${m.n}` ], [ "div", "linea", `Escenarios: ${m.escenarios.join(", ")}. Los guiones piden ${m.pedidas.join(", ") || "ninguna"}.` ], [ "div", "duda", "Dudosa: " + m.duda + "." ] ]);
     const b = document.createElement("button");
     b.textContent = "▶ TOCAR";
     b.onclick = () => tocarMusica(m, el, b);

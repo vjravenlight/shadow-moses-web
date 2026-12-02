@@ -114,3 +114,7 @@ Usa [three.js](https://threejs.org) (MIT), [Node.js](https://nodejs.org), [Pytho
 [código fuente](https://ffmpeg.org/download.html#get-sources)).
 Los nombres de funciones y tablas del conversor (`tools/names.txt`, `tools/tablas_ref.json`) salen del trabajo de la
 comunidad [FoxdieTeam/mgs_reversing](https://github.com/FoxdieTeam/mgs_reversing).
+
+### Idioma del menú
+
+Elegí **English** o **Español** en la pantalla del modo de cámara. También se puede cambiar el **Idioma del menú** desde el menú del juego. Al cambiarlo, el juego vuelve al título. Este ajuste se guarda por separado de **Texto** e **Idioma de voz**, que dependen de los discos cargados.

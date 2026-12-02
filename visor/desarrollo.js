@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import * as ctl from "./controles.js";
 
@@ -520,12 +521,12 @@ export class SalaDesarrollo {
       const P = this.pila.at(-1), n = P.lista[P.i];
       this.texto(n ? n.texto : "", 160, 116, "#fff", true);
       this.texto(`${P.i + 1}/${P.lista.length}`, 160, 132, gris, true);
-      this.texto("↑↓ ELEGIR   ○ ENTRAR   ✕ VOLVER", 160, 206, gris, true);
+      this.texto(ui("↑↓ ELEGIR   ○ ENTRAR   ✕ VOLVER"), 160, 206, gris, true);
     } else if (this.pant === "sonido") {
       const S = this.snd, v = this.datos.sonido[S.i];
       this.texto(S.sonando ? "PLAYING" : v ? v[0] : "NO MENU", 160, 116, "#fff", true);
       if (!S.sonando && v) this.texto(`#${v[1]}   ${S.i + 1}/${this.datos.sonido.length}`, 160, 132, gris, true);
-      this.texto(S.sonando ? "✕ STOP" : "↑↓ (L1 x10)   ○ PLAY   ✕ VOLVER", 160, 206, gris, true);
+      this.texto(S.sonando ? "✕ STOP" : ui("↑↓ (L1 x10)   ○ PLAY   ✕ VOLVER"), 160, 206, gris, true);
     } else if (this.pant === "vib") this.dibujarVib();
     if (this.aviso) this.texto(this.aviso.texto, 160, 150, "#ff9a3c", true);
   }
@@ -574,7 +575,7 @@ export class SalaDesarrollo {
   }
   entradasVR() {
     const out = [ {
-      texto: "< VOLVER",
+      texto: ui("< VOLVER"),
       volver: true,
       accion: () => {
         if (this.pant !== "menu") {

@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import { ESCENARIOS_ES } from "./nombres.js";
 
@@ -81,7 +82,7 @@ export class PantallaLista {
       (b.pie ? pie : cab).appendChild(el);
     }
     const vol = document.createElement("button");
-    vol.textContent = "✕ VOLVER";
+    vol.textContent = ui("✕ VOLVER");
     vol.onclick = e => {
       e.stopPropagation();
       this.def.alSalir?.();
@@ -284,36 +285,36 @@ export class Galeria {
     return k !== "en" && this.textos[k]?.[it.id] || it.en;
   }
   nombre(it) {
-    return (it.tipo === "video" ? "VIDEO · " : "") + lugarDe(it.st) + (it.disco === 2 ? " (disco 2)" : "");
+    return (it.tipo === "video" ? "VIDEO · " : "") + lugarDe(it.st) + (it.disco === 2 ? ui(" (disco 2)") : "");
   }
   abrir() {
     this.activa = true;
     return new Promise(fin => {
       this._fin = fin;
       this.pant = new PantallaLista({
-        titulo: "CINEMATICAS",
+        titulo: ui("CINEMATICAS"),
         filas: () => this.items.map(it => ({
           n: it.n,
           texto: this.nombre(it),
-          sub: this.linea(it) ? `“${this.linea(it)}”` : it.tipo === "video" ? "" : "(sin diálogo)",
+          sub: this.linea(it) ? `“${this.linea(it)}”` : it.tipo === "video" ? "" : ui("(sin diálogo)"),
           dur: mmss(it.dur || 0)
         })),
         alElegir: i => this.ver(i),
         alSalir: () => this.salir(),
         botones: [ {
           id: "texto",
-          texto: () => "TEXTO: " + idioma.nombre(idioma.texto),
+          texto: () => ui("TEXTO: ") + idioma.nombre(idioma.texto),
           accion: () => this.rotar("texto")
         }, {
           id: "voz",
-          texto: () => "VOZ: " + idioma.nombre(idioma.voz),
+          texto: () => ui("VOZ: ") + idioma.nombre(idioma.voz),
           accion: () => this.rotar("voz")
         }, ...this.op.grabar ? [ {
           id: "grabar",
-          texto: () => "GRABAR VIDEO: " + (this.op.grabar.get() ? "SI" : "NO"),
+          texto: () => ui("GRABAR VIDEO: ") + (this.op.grabar.get() ? ui("SI") : "NO"),
           accion: () => this.op.grabar.poner()
         } ] : [] ],
-        pie: () => `${this.items.length} CINEMATICAS · ○ / ENTER VER · ✕ / ESC VOLVER · DURANTE LA CINEMATICA ✕ LA CORTA`
+        pie: () => `${this.items.length}${ui(" CINEMATICAS · ○ / ENTER VER · ✕ / ESC VOLVER · DURANTE LA CINEMATICA ✕ LA CORTA")}`
       });
       this.pant.abrir(this.sel);
       this.cargarTextos().then(() => this.pant?.refrescar());
@@ -349,18 +350,18 @@ export class Galeria {
   }
   entradasVR() {
     const out = [ {
-      texto: "< VOLVER AL TITULO",
+      texto: ui("< VOLVER AL TITULO"),
       volver: true,
       accion: () => this.salir(),
       cierra: true
     }, {
-      texto: () => "TEXTO: " + idioma.nombre(idioma.texto),
+      texto: () => ui("TEXTO: ") + idioma.nombre(idioma.texto),
       izq: () => idioma.rotar("texto", -1),
       der: () => idioma.rotar("texto", 1),
       accion: () => idioma.rotar("texto", 1),
       cierra: false
     }, {
-      texto: () => "IDIOMA DE VOZ: " + idioma.nombre(idioma.voz),
+      texto: () => ui("IDIOMA DE VOZ: ") + idioma.nombre(idioma.voz),
       izq: () => idioma.rotar("voz", -1),
       der: () => idioma.rotar("voz", 1),
       accion: () => idioma.rotar("voz", 1),
@@ -369,7 +370,7 @@ export class Galeria {
     if (this.op.grabar) out.push({
       texto: () => {
         const n = this.op.grabar.pendientes?.() || 0;
-        return "GRABAR VIDEO: " + (this.op.grabar.get() ? "SI" : "NO") + (n ? ` (${n} PARA BAJAR AL SALIR)` : "");
+        return ui("GRABAR VIDEO: ") + (this.op.grabar.get() ? ui("SI") : "NO") + (n ? ` (${n}${ui(" PARA BAJAR AL SALIR)")}` : "");
       },
       accion: () => this.op.grabar.poner(),
       cierra: false
@@ -385,12 +386,12 @@ export class Galeria {
 }
 
 const VR_MUSICA = [ {
-  nombre: "VR MISSIONS · TITULO",
+  nombre: ui("VR MISSIONS · TITULO"),
   mdx: "ed8e_9da66d",
   bancos: [ "ada4_69038e" ],
   efx: "6d80_47e51f"
 }, {
-  nombre: "VR MISSIONS · SALAS",
+  nombre: ui("VR MISSIONS · SALAS"),
   mdx: "ed8c_607c96",
   bancos: [ "ad5e_b271f2", "ad9e_ff9dff" ],
   efx: "6d7a_f97750"
@@ -405,12 +406,12 @@ const VR_MUSICA = [ {
   bancos: [ "ad5e_b271f2", "ada2_2ab6ac" ],
   efx: "6d7e_908d4b"
 }, {
-  nombre: "VR MISSIONS · SALA N04",
+  nombre: ui("VR MISSIONS · SALA N04"),
   mdx: "ed7d_735722",
   bancos: [ "ad5e_b271f2", "ad9e_ff9dff" ],
   efx: "6d7a_f97750"
 }, {
-  nombre: "VR MISSIONS · SALA N05",
+  nombre: ui("VR MISSIONS · SALA N05"),
   mdx: "ed7c_3e58df",
   bancos: [ "ad9f_6f3b2c", "ada0_d288b0" ],
   efx: "6d7b_3048fd"
@@ -499,7 +500,7 @@ export class Reproductor {
       for (const k of c) {
         if (vistas.has(k.firma)) continue;
         vistas.add(k.firma);
-        const uso = m.canciones?.[0] === k.n ? "TEMA DEL LUGAR" : m.canciones?.[1] === k.n ? "ALERTA" : "TEMA " + k.n;
+        const uso = m.canciones?.[0] === k.n ? ui("TEMA DEL LUGAR") : m.canciones?.[1] === k.n ? ui("ALERTA") : ui("TEMA ") + k.n;
         const st = BANCOS_DE[`${m.mdx}:${k.n}`] || m.st;
         temas.push({
           mdx: m.mdx,
@@ -528,7 +529,7 @@ export class Reproductor {
           st: k,
           n: x.n,
           lugar: g.nombre,
-          uso: "TEMA " + x.n,
+          uso: ui("TEMA ") + x.n,
           tabla: {
             bancos: g.bancos.map(r),
             mdx: r(g.mdx),
@@ -589,11 +590,11 @@ export class Reproductor {
     return new Promise(fin => {
       this._fin = fin;
       this.pant = new PantallaLista({
-        titulo: "MUSICA",
+        titulo: ui("MUSICA"),
         filas: () => this.temas.map((t, i) => ({
           n: t.i,
           texto: this.nombre(t),
-          sub: `${t.mdx}.mdx · canción ${t.n}`,
+          sub: `${t.mdx}${ui(".mdx · canción ")}${t.n}`,
           suena: i === this.actual
         })),
         alElegir: i => {
@@ -634,7 +635,7 @@ export class Reproductor {
         }, {
           id: "play",
           pie: true,
-          texto: () => this.actual < 0 || this.pausado ? "▶ PLAY" : "❚❚ PAUSA",
+          texto: () => this.actual < 0 || this.pausado ? "▶ PLAY" : ui("❚❚ PAUSA"),
           accion: () => this.pausa()
         }, {
           id: "sig",
@@ -642,7 +643,7 @@ export class Reproductor {
           texto: "SIGUIENTE ⏭",
           accion: () => this.siguiente(1)
         } ],
-        pie: () => this.actual >= 0 ? `${this.pausado ? "EN PAUSA" : "SONANDO"}: ${this.nombre(this.temas[this.actual])}` : `${this.temas.length} TEMAS · ○ / ENTER TOCAR · P PAUSA · ← → ANTERIOR / SIGUIENTE`
+        pie: () => this.actual >= 0 ? `${this.pausado ? ui("EN PAUSA") : ui("SONANDO")}: ${this.nombre(this.temas[this.actual])}` : `${this.temas.length}${ui(" TEMAS · ○ / ENTER TOCAR · P PAUSA · ← → ANTERIOR / SIGUIENTE")}`
       });
       this.pant.abrir(this.sel);
     });
@@ -659,12 +660,12 @@ export class Reproductor {
   }
   entradasVR() {
     const out = [ {
-      texto: "< VOLVER AL TITULO",
+      texto: ui("< VOLVER AL TITULO"),
       volver: true,
       accion: () => this.salir(),
       cierra: true
     }, {
-      texto: () => this.actual < 0 ? "ELEGI UN TEMA" : (this.pausado ? "EN PAUSA: " : "SONANDO: ") + sinTildes(this.nombre(this.temas[this.actual])).toUpperCase(),
+      texto: () => this.actual < 0 ? ui("ELEGI UN TEMA") : (this.pausado ? ui("EN PAUSA: ") : ui("SONANDO: ")) + sinTildes(this.nombre(this.temas[this.actual])).toUpperCase(),
       izq: () => this.siguiente(-1),
       der: () => this.siguiente(1),
       accion: () => this.pausa(),

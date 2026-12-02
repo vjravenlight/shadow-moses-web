@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 export const B = {
   CRUZ: 0,
@@ -35,12 +36,12 @@ export const ACCIONES = [ {
   mando: "Palanca izq. / cruceta"
 }, {
   id: "izquierda",
-  texto: "Izquierda",
+  texto: ui("Izquierda"),
   teclas: [ "KeyA", "ArrowLeft" ],
   mando: "Palanca izq. / cruceta"
 }, {
   id: "derecha",
-  texto: "Derecha",
+  texto: ui("Derecha"),
   teclas: [ "KeyD", "ArrowRight" ],
   mando: "Palanca izq. / cruceta"
 }, {
@@ -55,7 +56,7 @@ export const ACCIONES = [ {
   boton: B.CRUZ
 }, {
   id: "circulo",
-  texto: "Golpe / acción",
+  texto: ui("Golpe / acción"),
   teclas: [ "KeyG" ],
   boton: B.CIRCULO
 }, {
@@ -324,7 +325,7 @@ const ASCII = {
   "✕": "X",
   "○": "O",
   "□": "CUADRADO",
-  "△": "TRIANGULO",
+  "△": ui("TRIANGULO"),
   "−": "-"
 };
 
@@ -616,10 +617,10 @@ export function ayudaQuest() {
     circulo: "GOLPE / ACCION",
     cruz: "AGACHARSE / CUERPO A TIERRA / PARARSE",
     triangulo: "TRIANGULO (MENUS)",
-    L2: "ITEMS (MANTENER)",
-    R2: "ARMAS (MANTENER)",
-    L1: "SACAR / GUARDAR ITEM",
-    R1: "SACAR / GUARDAR ARMA",
+    L2: ui("ITEMS (MANTENER)"),
+    R2: ui("ARMAS (MANTENER)"),
+    L1: ui("SACAR / GUARDAR ITEM"),
+    R1: ui("SACAR / GUARDAR ARMA"),
     start: "MENU DEL CASCO (PAUSA)",
     select: "CODEC"
   };

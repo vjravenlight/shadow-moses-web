@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 const BASE = new URL("./", location.href).href;
 
@@ -351,8 +352,8 @@ function armar() {
 }
 
 function rotulo() {
-  if (!puedeOffline()) return "NO DISPONIBLE";
-  if (D.activa) return D.pausada ? "EN PAUSA" : "BAJANDO";
+  if (!puedeOffline()) return ui("NO DISPONIBLE");
+  if (D.activa) return D.pausada ? ui("EN PAUSA") : "BAJANDO";
   return estado.listo ? "LISTO" : "DESCARGAR";
 }
 
@@ -389,7 +390,7 @@ function pintar() {
   ind.className = cls;
   ind.hidden = !txt || enVR();
   const b = document.getElementById("opt-offline");
-  if (b) b.textContent = !puedeOffline() ? "Jugar sin señal: no disponible acá" : D.activa ? `Jugar sin señal: bajando ${pct()} %` : estado.listo ? "Jugar sin señal: listo" : "Jugar sin señal: descargar";
+  if (b) b.textContent = !puedeOffline() ? "Jugar sin señal: no disponible acá" : D.activa ? `Jugar sin señal: bajando ${pct()} %` : estado.listo ? "Jugar sin señal: listo" : ui("Jugar sin señal: descargar");
   if (dlg && !dlg.hidden) pintarDialogo();
 }
 
@@ -536,13 +537,13 @@ function pintarDialogo() {
     if (!mm || g.dataset.v === mm.version) return;
     g.dataset.v = mm.version;
     const NOM = {
-      escenarios: "ESCENARIOS",
+      escenarios: ui("ESCENARIOS"),
       niveles: "NIVELES",
       codec: "CODEC (VOCES)",
-      demos: "CINEMATICAS",
+      demos: ui("CINEMATICAS"),
       modelos: "MODELOS",
       anim: "ANIMACIONES",
-      sonido: "SONIDO",
+      sonido: ui("SONIDO"),
       hud: "HUD",
       jefes: "JEFES",
       vr: "VR MISSIONS",
@@ -556,14 +557,14 @@ function pintarDialogo() {
   const bs = [];
   if (D.activa) {
     bs.push(D.pausada ? {
-      texto: "SEGUIR",
+      texto: ui("SEGUIR"),
       accion: () => reanudar()
     } : {
       texto: "PAUSAR",
       accion: () => pausar()
     });
     bs.push({
-      texto: "CANCELAR",
+      texto: ui("CANCELAR"),
       accion: () => cancelar()
     });
   } else if (puedeOffline() && !(m && estado.listo)) bs.push({
@@ -575,7 +576,7 @@ function pintarDialogo() {
     desactivado: !m
   });
   bs.push({
-    texto: "CERRAR",
+    texto: ui("CERRAR"),
     accion: () => cerrarCaja(),
     atras: true
   });

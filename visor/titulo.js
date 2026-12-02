@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import * as ctl from "./controles.js";
 
@@ -37,23 +38,23 @@ const BLOQ = [ 44, 72, 54 ];
 
 export const ENTRADAS = [ {
   id: "jugar",
-  texto: "JUGAR",
+  texto: ui("JUGAR"),
   nivelEnPartida: true
 }, {
   id: "vr",
   texto: "VR MISSIONS"
 }, {
   id: "museo",
-  texto: "MUSEO"
+  texto: ui("MUSEO")
 }, {
   id: "objetos",
-  texto: "OBJETOS"
+  texto: ui("OBJETOS")
 }, {
   id: "escenarios",
-  texto: "ESCENARIOS"
+  texto: ui("ESCENARIOS")
 }, {
   id: "opciones",
-  texto: "OPCIONES",
+  texto: ui("OPCIONES"),
   interna: true
 }, {
   id: "briefing",
@@ -69,16 +70,16 @@ export const ENTRADAS = [ {
   extra: "preope"
 }, {
   id: "cine",
-  texto: "CINEMATICAS"
+  texto: ui("CINEMATICAS")
 }, {
   id: "musica",
-  texto: "MUSICA"
+  texto: ui("MUSICA")
 }, {
   id: "desarrollo",
-  texto: "DESARROLLO"
+  texto: ui("DESARROLLO")
 }, {
   id: "sin_usar",
-  texto: "SIN USAR"
+  texto: ui("SIN USAR")
 } ];
 
 export const NIVELES = [ {
@@ -123,89 +124,89 @@ let inicioHecho = false;
 export const MODOS = [ {
   valor: "arriba",
   texto: "ORIGINAL",
-  lineas: [ "LA CAMARA DEL JUEGO DE LA PLAYSTATION", "PRIMERA PERSONA SOLO CON TRIANGULO O LA MIRA" ],
-  vr: "EN VR EL JUEGO EN UNA PANTALLA GRANDE"
+  lineas: [ ui("LA CAMARA DEL JUEGO DE LA PLAYSTATION"), ui("PRIMERA PERSONA SOLO CON TRIANGULO O LA MIRA") ],
+  vr: ui("EN VR EL JUEGO EN UNA PANTALLA GRANDE")
 }, {
   valor: "hombro",
-  texto: "TERCERA PERSONA",
-  lineas: [ "CAMARA DETRAS DE SNAKE COMO EN MGS3 Y MGS4", "SE GIRA CON EL STICK DERECHO EL MOUSE O EL DEDO" ],
-  vr: "EN VR SNAKE ADELANTE Y VOS DETRAS Y ARRIBA"
+  texto: ui("TERCERA PERSONA"),
+  lineas: [ ui("CAMARA DETRAS DE SNAKE COMO EN MGS3 Y MGS4"), ui("SE GIRA CON EL STICK DERECHO EL MOUSE O EL DEDO") ],
+  vr: ui("EN VR SNAKE ADELANTE Y VOS DETRAS Y ARRIBA")
 }, {
   valor: "primera",
-  texto: "PRIMERA PERSONA",
-  lineas: [ "VES CON LOS OJOS DE SNAKE", "SE MIRA CON EL STICK DERECHO EL MOUSE O EL DEDO" ],
-  vr: "EN VR LA DE SIEMPRE"
+  texto: ui("PRIMERA PERSONA"),
+  lineas: [ ui("VES CON LOS OJOS DE SNAKE"), ui("SE MIRA CON EL STICK DERECHO EL MOUSE O EL DEDO") ],
+  vr: ui("EN VR LA DE SIEMPRE")
 } ];
 
 const Y_MODOS = [ 50, 96, 142 ], Y_MODO_OK = 204, Y_MODO_PIE = 188;
 
 export const FILTROS = [ "ninguno", "ps1", "crt", "tv" ];
 
-const FILTROS_NOMBRES = [ "NINGUNO", "PS1", "CRT", "TV VIEJA" ];
+const FILTROS_NOMBRES = [ ui("NINGUNO"), "PS1", "CRT", ui("TV VIEJA") ];
 
 const FILAS = [ {
   clave: "vista",
-  texto: "CAMARA",
+  texto: ui("CAMARA"),
   valores: VISTAS,
-  nombres: [ "PRIMERA PERSONA", "TERCERA PERSONA", "ORIGINAL" ]
+  nombres: [ ui("PRIMERA PERSONA"), ui("TERCERA PERSONA"), "ORIGINAL" ]
 }, {
   clave: "dificultad",
-  texto: "DIFICULTAD",
+  texto: ui("DIFICULTAD"),
   valores: [ 0, 1, 2, 3, 4 ],
-  nombres: [ "MUY FACIL", "FACIL", "NORMAL", "DIFICIL", "EXTREMO" ]
+  nombres: [ ui("MUY FACIL"), ui("FACIL"), "NORMAL", ui("DIFICIL"), ui("EXTREMO") ]
 }, {
   clave: "sombras",
-  texto: "SOMBRAS",
+  texto: ui("SOMBRAS"),
   valores: [ true, false ],
-  nombres: [ "SI", "NO" ]
+  nombres: [ ui("SI"), "NO" ]
 }, {
   clave: "pixel",
-  texto: "TEXTURAS",
+  texto: ui("TEXTURAS"),
   valores: [ true, false ],
-  nombres: [ "PIXELADAS", "SUAVIZADAS" ]
+  nombres: [ ui("PIXELADAS"), ui("SUAVIZADAS") ]
 }, {
   clave: "filtro",
-  texto: "FILTRO",
+  texto: ui("FILTRO"),
   valores: FILTROS,
   nombres: FILTROS_NOMBRES
 }, {
   clave: "brillo",
-  texto: "BRILLO",
+  texto: ui("BRILLO"),
   valores: [ 0, 1, 2, 3, 4, 5, 6 ],
-  nombres: [ "MENOS 2", "MENOS 1", "NORMAL", "MAS 1", "MAS 2", "MAS 3", "MAS 4" ]
+  nombres: [ ui("MENOS 2"), ui("MENOS 1"), "NORMAL", ui("MAS 1"), ui("MAS 2"), ui("MAS 3"), ui("MAS 4") ]
 }, {
   clave: "contraste",
-  texto: "CONTRASTE",
+  texto: ui("CONTRASTE"),
   valores: [ 0, 1, 2, 3, 4 ],
-  nombres: [ "MENOS 2", "MENOS 1", "NORMAL", "MAS 1", "MAS 2" ]
+  nombres: [ ui("MENOS 2"), ui("MENOS 1"), "NORMAL", ui("MAS 1"), ui("MAS 2") ]
 }, {
   clave: "color",
   texto: "COLOR",
   valores: [ 0, 1, 2, 3, 4 ],
-  nombres: [ "MENOS 2", "MENOS 1", "NORMAL", "MAS 1", "MAS 2" ]
+  nombres: [ ui("MENOS 2"), ui("MENOS 1"), "NORMAL", ui("MAS 1"), ui("MAS 2") ]
 }, {
   clave: "poligonos",
-  texto: "POLIGONOS",
+  texto: ui("POLIGONOS"),
   valores: [ true, false ],
-  nombres: [ "SUAVES", "ORIGINALES" ]
+  nombres: [ ui("SUAVES"), ui("ORIGINALES") ]
 }, {
   clave: "sonido",
-  texto: "SONIDO",
+  texto: ui("SONIDO"),
   valores: [ true, false ],
-  nombres: [ "SI", "NO" ]
+  nombres: [ ui("SI"), "NO" ]
 }, {
   clave: "caption",
-  texto: "SUBTITULOS",
+  texto: ui("SUBTITULOS"),
   valores: [ true, false ],
-  nombres: [ "SI", "NO" ]
+  nombres: [ ui("SI"), "NO" ]
 }, {
   clave: "mono",
-  texto: "SALIDA DE SONIDO",
+  texto: ui("SALIDA DE SONIDO"),
   valores: [ false, true ],
-  nombres: [ "ESTEREO", "MONO" ]
+  nombres: [ ui("ESTEREO"), "MONO" ]
 }, {
   clave: "texto",
-  texto: "TEXTO",
+  texto: ui("TEXTO"),
   idioma: true,
   get valores() {
     return idioma.opciones("texto");
@@ -215,7 +216,7 @@ const FILAS = [ {
   }
 }, {
   clave: "voz",
-  texto: "IDIOMA DE VOZ",
+  texto: ui("IDIOMA DE VOZ"),
   idioma: true,
   get valores() {
     return idioma.opciones("voz");
@@ -227,30 +228,30 @@ const FILAS = [ {
   clave: "vr",
   texto: "VR",
   valores: [ false, true ],
-  nombres: [ "NO", "SI" ]
+  nombres: [ "NO", ui("SI") ]
 }, {
   clave: "vrcine",
-  texto: "CINEMATICAS VR",
+  texto: ui("CINEMATICAS VR"),
   valores: [ true, false ],
-  nombres: [ "ADENTRO", "PANTALLA" ]
+  nombres: [ ui("ADENTRO"), ui("PANTALLA") ]
 }, {
   clave: "pantallaCompleta",
-  texto: "PANTALLA",
+  texto: ui("PANTALLA"),
   valores: [ false, true ],
-  nombres: [ "VENTANA", "COMPLETA" ]
+  nombres: [ ui("VENTANA"), ui("COMPLETA") ]
 }, {
   clave: "todo",
-  texto: "ARMAS E ITEMS",
+  texto: ui("ARMAS E ITEMS"),
   valores: [ false, true ],
-  nombres: [ "NORMAL", "TODAS" ]
+  nombres: [ "NORMAL", ui("TODAS") ]
 }, {
   clave: "desbloqueado",
-  texto: "TODO DESBLOQUEADO",
+  texto: ui("TODO DESBLOQUEADO"),
   valores: [ false, true ],
-  nombres: [ "NO", "SI" ]
+  nombres: [ "NO", ui("SI") ]
 }, {
   clave: "personaje",
-  texto: "PERSONAJE",
+  texto: ui("PERSONAJE"),
   get valores() {
     return [ "snake", ...TRAJES.map(t => t.id) ];
   },
@@ -259,28 +260,28 @@ const FILAS = [ {
   }
 }, {
   clave: "vibra",
-  texto: "VIBRACION",
+  texto: ui("VIBRACION"),
   valores: [ true, false ],
-  nombres: [ "SI", "NO" ]
+  nombres: [ ui("SI"), "NO" ]
 }, {
   clave: "controles",
-  texto: "CONTROLES",
+  texto: ui("CONTROLES"),
   valores: [ "configurar" ],
-  nombres: [ "CONFIGURAR" ],
+  nombres: [ ui("CONFIGURAR") ],
   accion: true
 }, {
   clave: "offline",
-  texto: "JUGAR SIN SENAL",
+  texto: ui("JUGAR SIN SENAL"),
   valores: [ "descargar" ],
   get nombres() {
-    return [ globalThis.mgsOffline?.rotulo?.() || "NO DISPONIBLE" ];
+    return [ globalThis.mgsOffline?.rotulo?.() || ui("NO DISPONIBLE") ];
   },
   accion: true
 }, {
   clave: "debug",
-  texto: "MODO DEBUG",
+  texto: ui("MODO DEBUG"),
   valores: [ false, true ],
-  nombres: [ "NO", "SI" ]
+  nombres: [ "NO", ui("SI") ]
 }, {
   clave: "salir"
 } ];
@@ -1027,6 +1028,7 @@ export class Titulo {
     return r;
   }
   ir(estado, f = 0) {
+    document.body.classList.toggle("ui-choosing-camera", estado === "modo");
     this.estado = estado;
     this.f = f;
     this.quieto = 0;
@@ -1843,7 +1845,7 @@ export class Titulo {
     const {tex: tex, f8: f8, f5: f5} = this.R;
     this.rotulos = this.entradas.map(e => e.etiqueta && tex[e.etiqueta] || rotuloBorde(f8, e.texto || e.id));
     this.textos = new Map;
-    this.cajaOpc = rotuloCaja(f8, "OPCIONES", 20);
+    this.cajaOpc = rotuloCaja(f8, ui("OPCIONES"), 20);
     this.radarOff = textoChico(f5, "RADAR OFF");
   }
   texto(tipo, cad) {
@@ -2020,7 +2022,7 @@ export class Titulo {
     const T = this.R.tex;
     blit(fb, T.sp_back_l, 0, 0, 160, 224, 128, 128, 128);
     blit(fb, T.sp_back_r, 160, 0, 160, 224, 128, 128, 128);
-    const caja = this.cajaModo ||= rotuloCaja(this.R.f8, "MODO DE CAMARA", 20);
+    const caja = this.cajaModo ||= rotuloCaja(this.R.f8, ui("MODO DE CAMARA"), 20);
     blit(fb, caja, 160 - Math.floor(caja.w / 2), 22, caja.w, 12, ITEM[0], ITEM[1], ITEM[2], ADD);
     const chico = (txt, y, c) => {
       let t = this.textos.get("c|" + txt);
@@ -2039,8 +2041,8 @@ export class Titulo {
       m.lineas.forEach((l, k) => chico(l, y + 13 + k * 8, cl));
       if (this.hayVR) chico(m.vr, y + 13 + m.lineas.length * 8, elegido ? RADAR : TIT);
     });
-    chico("SE PUEDE CAMBIAR DESPUES EN OPCIONES", Y_MODO_PIE, TIT);
-    const ok = this.texto("menu", "CONTINUAR"), c = this.colorPulso();
+    chico(ui("SE PUEDE CAMBIAR DESPUES EN OPCIONES"), Y_MODO_PIE, TIT);
+    const ok = this.texto("menu", ui("CONTINUAR")), c = this.colorPulso();
     blit(fb, ok, 160 - Math.floor(ok.ancho / 2), Y_MODO_OK, ok.w, ok.h, c[0], c[1], c[2], ADD);
   }
   dibujarEspecial(fb) {
@@ -2100,7 +2102,7 @@ export class Titulo {
       }
       const y = Y_FILAS + i * PASO_FILAS;
       item(this.texto("plano", fila.texto), X_ROTULO, y, c);
-      const nombre = disp ? fila.nombres[Math.max(0, fila.valores.indexOf(this.opc[fila.clave]))] : "NO DISPONIBLE";
+      const nombre = disp ? fila.nombres[Math.max(0, fila.valores.indexOf(this.opc[fila.clave]))] : ui("NO DISPONIBLE");
       const tv = this.texto("plano", nombre), xv = X_VALOR - Math.floor(tv.w / 2);
       item(tv, xv, y, c);
       if (elegida && E !== "opc_cierra") this.cursor(fb, xv, y, tv.w, 8, 255, 1);

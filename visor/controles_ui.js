@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import { ACCIONES, NOMBRE_BOTON, ASIGNABLES, config, asignarTecla, asignarBoton, teclasDe, botonDe, tecla_reservada, bloquearEntrada, bloquearMando, mandosCrudos, vibraActiva, ponerVibra, vibrar, alCambiar, B, restaurarTeclado, restaurarMando, TIPOS_MANDO, NOMBRE_TIPO, detectarTipo, tipoMando, ponerTipoMando, nombreBotonMando, nombreAccionMando, mandoConectado, tactil, ponerTactil, restaurarTactil, quest, ponerQuest, asignarQuest, accionQuest, restaurarQuest, BOTONES_QUEST, ACCIONES_QUEST, ANGULOS_GIRO, VELOCIDADES_GIRO, ZONAS_MUERTAS, VIBRAS_QUEST, botonQuestDe, pasoLista, rotarQuest } from "./controles.js";
 
@@ -18,7 +19,7 @@ const NOMBRES_TECLA = {
   Enter: "Enter",
   Tab: "Tab",
   Backspace: "Retroceso",
-  CapsLock: "Bloq Mayús",
+  CapsLock: ui("Bloq Mayús"),
   Semicolon: "Ñ",
   Quote: "´",
   BracketLeft: "`",
@@ -35,8 +36,8 @@ const NOMBRES_TECLA = {
   Insert: "Insert",
   Home: "Inicio",
   End: "Fin",
-  PageUp: "RePág",
-  PageDown: "AvPág",
+  PageUp: ui("RePág"),
+  PageDown: ui("AvPág"),
   NumpadEnter: "Enter (num.)"
 };
 
@@ -166,27 +167,27 @@ const k1 = id => nombreTecla(teclasDe(id)[0]);
 
 export function textoAyuda({tactil: esTactil = TACTIL, catalogo: catalogo = false, escenarios: escenarios = false} = {}) {
   const qMov = quest.zurdo ? "der." : "izq.", qGira = quest.zurdo ? "izq." : "der.";
-  const giro = quest.giro === "suave" ? "girar suave" : `girar ${quest.angulo}°`;
+  const giro = quest.giro === "suave" ? ui("girar suave") : `${ui("girar ")}${quest.angulo}°`;
   const qb = a => botonQuestDe(a) || "—";
-  const vr = `VR (Quest): palanca ${qMov} = caminar · palanca ${qGira} = ${giro} · ${qb("start")} = menú del casco` + (escenarios ? ` · ${qb("cuadrado")} = disparar / poner personaje` : "");
+  const vr = `VR (Quest): palanca ${qMov} = caminar · palanca ${qGira} = ${giro} · ${qb("start")}${ui(" = menú del casco")}` + (escenarios ? ` · ${qb("cuadrado")}${ui(" = disparar / poner personaje")}` : "");
   if (esTactil) {
     const T = tactil;
-    return `Palanca (${T.zurdo ? "derecha" : "izquierda"}): poco = caminar, a fondo = correr · ○ golpe / acción · ✕ agacharse / cuerpo a tierra · □ arma (mantener = ráfaga; soltar = tirar la granada) · △ mantener = primera persona · ÍTEMS / ARMAS: mantener y elegir (un toque lo deja abierto) · CODEC · MENÚ · CÁM · arrastrar el dedo = mirar${T.invertirY || T.invertirX ? " (invertido)" : ""}\nTamaño, zurdo, sensibilidad: MENÚ > CONTROLES > CELULAR`;
+    return `Palanca (${T.zurdo ? ui("derecha") : ui("izquierda")}${ui("): poco = caminar, a fondo = correr · ○ golpe / acción · ✕ agacharse / cuerpo a tierra · □ arma (mantener = ráfaga; soltar = tirar la granada) · △ mantener = primera persona · ÍTEMS / ARMAS: mantener y elegir (un toque lo deja abierto) · CODEC · MENÚ · CÁM · arrastrar el dedo = mirar")}${T.invertirY || T.invertirX ? " (invertido)" : ""}${ui("\nTamaño, zurdo, sensibilidad: MENÚ > CONTROLES > CELULAR")}`;
   }
-  if (catalogo) return `Arrastrá para girar · rueda = zoom · clic der. = mover\nL = luz · P = píxel · ${kTecla("start")} = menú\n` + vr;
-  const mov = [ "adelante", "izquierda", "atras", "derecha" ].map(k1).join(" ");
-  let t = `Clic = capturar mouse / DISPARAR (también ${kTecla("cuadrado")}) · ${kTecla("recargar")} = recargar · ${k1("l2")}/${k1("r2")} = ítems/armas (mantener) · ${k1("l1")}/${k1("r1")} = sacar/poner · ${mov} + mouse · ${kTecla("caminar")} = caminar despacio · ${kTecla("saltar")} = saltar · O = modo Cámara\n` + `${kTecla("cruz")} = agacharse · ${kTecla("circulo")} = golpe (de frente piña, de espaldas agarre, si no golpe a la pared) · ${kTecla("triangulo")} = primera persona (mantener) · ${kTecla("select")} = códec · ${kTecla("vista")} = cambiar vista · F = vuelo · ${kTecla("start")} = menú`;
+  if (catalogo) return `${ui("Arrastrá para girar · rueda = zoom · clic der. = mover\nL = luz · P = píxel · ")}${kTecla("start")}${ui(" = menú\n")}` + vr;
+  const mov = [ "adelante", ui("izquierda"), "atras", ui("derecha") ].map(k1).join(" ");
+  let t = `${ui("Clic = capturar mouse / DISPARAR (también ")}${kTecla("cuadrado")}) · ${kTecla("recargar")}${ui(" = recargar · ")}${k1("l2")}/${k1("r2")}${ui(" = ítems/armas (mantener) · ")}${k1("l1")}/${k1("r1")} = sacar/poner · ${mov} + mouse · ${kTecla("caminar")} = caminar despacio · ${kTecla("saltar")}${ui(" = saltar · O = modo Cámara\n")}` + `${kTecla("cruz")} = agacharse · ${kTecla("circulo")}${ui(" = golpe (de frente piña, de espaldas agarre, si no golpe a la pared) · ")}${kTecla("triangulo")}${ui(" = primera persona (mantener) · ")}${kTecla("select")}${ui(" = códec · ")}${kTecla("vista")} = cambiar vista · F = vuelo · ${kTecla("start")}${ui(" = menú")}`;
   const g = mandoConectado();
   if (g) {
     const j = id => nombreAccionMando(id);
-    t += `\nJoystick (${NOMBRE_TIPO[tipoMando(g)]}): palanca izq. = moverse · palanca der. = mirar · ${j("circulo")} golpe / acción · ${j("cruz")} agacharse · ${j("cuadrado")} disparar · ${j("triangulo")} primera persona · ${j("l2")}/${j("r2")} ítems/armas · ${j("l1")}/${j("r1")} sacar/poner · ${j("start")} menú · ${j("select")} códec`;
+    t += `\nJoystick (${NOMBRE_TIPO[tipoMando(g)]}): palanca izq. = moverse · palanca der. = mirar · ${j("circulo")}${ui(" golpe / acción · ")}${j("cruz")} agacharse · ${j("cuadrado")} disparar · ${j("triangulo")}${ui(" primera persona · ")}${j("l2")}/${j("r2")}${ui(" ítems/armas · ")}${j("l1")}/${j("r1")} sacar/poner · ${j("start")}${ui(" menú · ")}${j("select")}${ui(" códec")}`;
   }
   return t + "\n" + vr;
 }
 
 const pct = v => Math.round(v * 100) + " %";
 
-const siNo = v => v ? "Sí" : "No";
+const siNo = v => v ? ui("Sí") : "No";
 
 const paso = pasoLista;
 
@@ -196,7 +197,7 @@ const L_SENS_PAL = [ .6, .8, 1, 1.2, 1.5, 2 ], L_SENS_MIR = [ .4, .6, .8, 1, 1.2
 
 const L_ZONA = ZONAS_MUERTAS, L_VIBRA_Q = VIBRAS_QUEST;
 
-const PESTANAS = [ [ "teclado", "Teclado" ], [ "joystick", "Joystick" ], [ "celular", "Celular" ], [ "quest", "Quest (VR)" ] ];
+const PESTANAS = [ [ "teclado", ui("Teclado") ], [ "joystick", ui("Joystick") ], [ "celular", ui("Celular") ], [ "quest", "Quest (VR)" ] ];
 
 class PantallaControles {
   constructor() {
@@ -243,9 +244,9 @@ class PantallaControles {
   rotularPanel() {
     if (typeof document === "undefined") return;
     const v = document.getElementById("ctl-vibra"), i = document.getElementById("ctl-info"), k = document.getElementById("g-ctl-k");
-    if (v) v.textContent = "Vibración: " + (vibraActiva() ? "sí" : "no");
+    if (v) v.textContent = ui("Vibración: ") + (vibraActiva() ? ui("sí") : "no");
     const g = mandoConectado();
-    if (i) i.textContent = g ? `Joystick ${NOMBRE_TIPO[tipoMando(g)]}${config.tipo === "auto" ? "" : " (forzado)"}: ${g.id}${g.vibrationActuator ? "" : " (sin vibración)"}${g.mapping === "standard" ? "" : " · mapeo no estándar: si un botón no coincide, reasignalo"}` : "Sin joystick: conectalo y apretá un botón. Configuración de fábrica = la de la Play.";
+    if (i) i.textContent = g ? `Joystick ${NOMBRE_TIPO[tipoMando(g)]}${config.tipo === "auto" ? "" : " (forzado)"}: ${g.id}${g.vibrationActuator ? "" : ui(" (sin vibración)")}${g.mapping === "standard" ? "" : ui(" · mapeo no estándar: si un botón no coincide, reasignalo")}` : ui("Sin joystick: conectalo y apretá un botón. Configuración de fábrica = la de la Play.");
     if (k) k.textContent = g ? NOMBRE_TIPO[tipoMando(g)].toUpperCase() : "";
   }
   probar() {
@@ -257,7 +258,7 @@ class PantallaControles {
     r.id = "controles-capa";
     r.hidden = true;
     r.setAttribute("role", "dialog");
-    r.setAttribute("aria-label", "Controles");
+    r.setAttribute("aria-label", ui("Controles"));
     r.innerHTML = `<div class="cu-caja"><h2>CONTROLES</h2><div class="cu-pestanas" role="tablist">${PESTANAS.map(([id, t]) => `<button role="tab" data-pest="${id}" data-k="pest:${id}">${t}</button>`).join("")}</div>\n      <div class="cu-estado"></div><div class="cu-lista"><table><thead></thead><tbody></tbody></table></div>\n      <div class="cu-aviso"></div><div class="cu-pie"><button data-p="restaurar" data-k="p:restaurar">Restaurar por defecto</button><button data-p="volver" data-k="p:volver">Volver</button></div></div>`;
     r.addEventListener("pointerdown", e => e.stopPropagation());
     r.addEventListener("click", e => {
@@ -272,16 +273,16 @@ class PantallaControles {
     const p = this.pestana;
     if (p === "teclado") {
       restaurarTeclado();
-      this._aviso("Teclado de fábrica.", true);
+      this._aviso(ui("Teclado de fábrica."), true);
     } else if (p === "joystick") {
       restaurarMando();
-      this._aviso("Joystick de fábrica (los botones de la Play; tipo automático).", true);
+      this._aviso(ui("Joystick de fábrica (los botones de la Play; tipo automático)."), true);
     } else if (p === "celular") {
       restaurarTactil();
-      this._aviso("Mando táctil de fábrica.", true);
+      this._aviso(ui("Mando táctil de fábrica."), true);
     } else {
       restaurarQuest();
-      this._aviso("Quest de fábrica (diestro, giro de a 30°, marcha hacia el control).", true);
+      this._aviso(ui("Quest de fábrica (diestro, giro de a 30°, marcha hacia el control)."), true);
     }
   }
   ponerPestana(p) {
@@ -314,37 +315,37 @@ class PantallaControles {
     });
     if (p === "joystick") {
       const g = mandoConectado();
-      op("tipo", "Tipo de joystick", () => config.tipo === "auto" ? `Automático (${NOMBRE_TIPO[g ? detectarTipo(g.id) : "ps"]})` : NOMBRE_TIPO[config.tipo], d => ponerTipoMando(paso([ "auto", ...TIPOS_MANDO ], config.tipo, d, true)), "Los nombres de los botones: ✕○□△ / A B X Y / B A Y X");
-      op("vibra", "Vibración", () => siNo(vibraActiva()), () => {
+      op("tipo", "Tipo de joystick", () => config.tipo === "auto" ? `${ui("Automático (")}${NOMBRE_TIPO[g ? detectarTipo(g.id) : "ps"]})` : NOMBRE_TIPO[config.tipo], d => ponerTipoMando(paso([ "auto", ...TIPOS_MANDO ], config.tipo, d, true)), "Los nombres de los botones: ✕○□△ / A B X Y / B A Y X");
+      op("vibra", ui("Vibración"), () => siNo(vibraActiva()), () => {
         ponerVibra(!vibraActiva());
         if (vibraActiva()) vibrar("leve");
       }, "Joystick, celular y Quest");
     } else if (p === "celular") {
       const T = tactil;
-      op("t-tam", "Tamaño de los botones", () => pct(T.tam), d => ponerTactil("tam", paso(L_TAM, T.tam, d)));
-      op("t-opac", "Opacidad", () => pct(T.opacidad), d => ponerTactil("opacidad", paso(L_OPAC, T.opacidad, d)));
-      op("t-zurdo", "Mano", () => T.zurdo ? "Zurdo" : "Diestro", () => ponerTactil("zurdo", !T.zurdo), "Zurdo: la palanca a la derecha y los botones a la izquierda");
+      op("t-tam", ui("Tamaño de los botones"), () => pct(T.tam), d => ponerTactil("tam", paso(L_TAM, T.tam, d)));
+      op("t-opac", ui("Opacidad"), () => pct(T.opacidad), d => ponerTactil("opacidad", paso(L_OPAC, T.opacidad, d)));
+      op("t-zurdo", "Mano", () => T.zurdo ? "Zurdo" : "Diestro", () => ponerTactil("zurdo", !T.zurdo), ui("Zurdo: la palanca a la derecha y los botones a la izquierda"));
       op("t-invy", "Invertir la vista (arriba/abajo)", () => siNo(T.invertirY), () => ponerTactil("invertirY", !T.invertirY));
       op("t-invx", "Invertir la vista (izq./der.)", () => siNo(T.invertirX), () => ponerTactil("invertirX", !T.invertirX));
-      op("t-spal", "Sensibilidad de la palanca", () => pct(T.sensPalanca), d => ponerTactil("sensPalanca", paso(L_SENS_PAL, T.sensPalanca, d)), "Más = corre con menos recorrido");
+      op("t-spal", "Sensibilidad de la palanca", () => pct(T.sensPalanca), d => ponerTactil("sensPalanca", paso(L_SENS_PAL, T.sensPalanca, d)), ui("Más = corre con menos recorrido"));
       op("t-smir", "Sensibilidad de mirar", () => pct(T.sensMirar), d => ponerTactil("sensMirar", paso(L_SENS_MIR, T.sensMirar, d)), "Arrastrando el dedo");
-      op("t-vib", "Vibración al tocar", () => siNo(T.vibraToque), () => {
+      op("t-vib", ui("Vibración al tocar"), () => siNo(T.vibraToque), () => {
         ponerTactil("vibraToque", !T.vibraToque);
         if (T.vibraToque) try {
           navigator.vibrate?.(12);
         } catch {}
-      }, vibraActiva() ? "" : "La vibración general está apagada (pestaña JOYSTICK)");
+      }, vibraActiva() ? "" : ui("La vibración general está apagada (pestaña JOYSTICK)"));
     } else if (p === "quest") {
       const texto = id => ACCIONES_QUEST.find(a => a.id === id)?.texto ?? "—";
       for (const b of BOTONES_QUEST) op(`q:${b.lado}:${b.i}`, b.nombre, () => texto(accionQuest(b.lado, b.i)), d => {
-        if (!rotarQuest(b.lado, b.i, d)) this._aviso("START tiene que quedar en algún botón: ponelo primero en otro.", true);
-      }, [ b.i === 0 ? "También es el clic del rayo sobre los paneles" : "", personajeNinja() ? textoNinjaQuest(accionQuest(b.lado, b.i)) : "" ].filter(Boolean).join(" · "));
+        if (!rotarQuest(b.lado, b.i, d)) this._aviso(ui("START tiene que quedar en algún botón: ponelo primero en otro."), true);
+      }, [ b.i === 0 ? ui("También es el clic del rayo sobre los paneles") : "", personajeNinja() ? textoNinjaQuest(accionQuest(b.lado, b.i)) : "" ].filter(Boolean).join(" · "));
       op("q-giro", "Giro", () => quest.giro === "suave" ? "Suave" : "Por saltos", () => ponerQuest("giro", quest.giro === "suave" ? "saltos" : "suave"));
-      if (quest.giro === "suave") op("q-vel", "Velocidad del giro", () => quest.velGiro + " °/s", d => ponerQuest("velGiro", paso(VELOCIDADES_GIRO, quest.velGiro, d))); else op("q-ang", "Ángulo de cada salto", () => quest.angulo + "°", d => ponerQuest("angulo", paso(ANGULOS_GIRO, quest.angulo, d)));
+      if (quest.giro === "suave") op("q-vel", "Velocidad del giro", () => quest.velGiro + " °/s", d => ponerQuest("velGiro", paso(VELOCIDADES_GIRO, quest.velGiro, d))); else op("q-ang", ui("Ángulo de cada salto"), () => quest.angulo + "°", d => ponerQuest("angulo", paso(ANGULOS_GIRO, quest.angulo, d)));
       op("q-zona", "Zona muerta de las palancas", () => pct(quest.zonaMuerta), d => ponerQuest("zonaMuerta", paso(L_ZONA, quest.zonaMuerta, d)));
-      op("q-mano", "Mano hábil", () => quest.zurdo ? "Zurdo" : "Diestro", () => ponerQuest("zurdo", !quest.zurdo), "Zurdo: se mueve con la palanca derecha y dispara con la izquierda (espeja todos los botones)");
+      op("q-mano", ui("Mano hábil"), () => quest.zurdo ? "Zurdo" : "Diestro", () => ponerQuest("zurdo", !quest.zurdo), ui("Zurdo: se mueve con la palanca derecha y dispara con la izquierda (espeja todos los botones)"));
       op("q-dir", "Moverse hacia", () => quest.dir === "mirada" ? "La mirada" : "El control", () => ponerQuest("dir", quest.dir === "mirada" ? "control" : "mirada"));
-      op("q-vib", "Vibración de los controles", () => quest.vibra > 0 ? pct(quest.vibra) : "No", d => ponerQuest("vibra", paso(L_VIBRA_Q, quest.vibra, d)));
+      op("q-vib", ui("Vibración de los controles"), () => quest.vibra > 0 ? pct(quest.vibra) : "No", d => ponerQuest("vibra", paso(L_VIBRA_Q, quest.vibra, d)));
     }
     return O;
   }
@@ -407,16 +408,16 @@ class PantallaControles {
     const O = this._opciones();
     this.opts = new Map(O.map(o => [ o.id, o ]));
     const g = mandoConectado(), tipo = tipoMando(g);
-    if (P === "quest") this._sep(tb, "Botón del Touch", "Acción");
+    if (P === "quest") this._sep(tb, ui("Botón del Touch"), ui("Acción"));
     for (const o of O) {
-      if (P === "quest" && o.id === "q-giro") this._sep(tb, "Palancas y opciones", quest.zurdo ? "se mueve con la palanca derecha y gira con la izquierda" : "se mueve con la palanca izquierda y gira con la derecha");
+      if (P === "quest" && o.id === "q-giro") this._sep(tb, ui("Palancas y opciones"), quest.zurdo ? ui("se mueve con la palanca derecha y gira con la izquierda") : ui("se mueve con la palanca izquierda y gira con la derecha"));
       this._filaOpcion(tb, o);
     }
     if (P === "joystick") {
       const tr = document.createElement("tr"), t0 = document.createElement("td"), t1 = document.createElement("td"), b = document.createElement("button");
       t0.className = "cu-acc";
-      t0.textContent = "Probar vibración";
-      b.textContent = "Vibrar";
+      t0.textContent = ui("Probar vibración");
+      b.textContent = ui("Vibrar");
       b.dataset.p = "probar";
       b.dataset.k = "p:probar";
       t1.appendChild(b);
@@ -425,7 +426,7 @@ class PantallaControles {
     }
     if (P === "teclado" || P === "joystick") {
       const tecla = P === "teclado";
-      this._sep(tb, "Acción", tecla ? "Tecla" : `Botón (${NOMBRE_TIPO[tipo]})`);
+      this._sep(tb, ui("Acción"), tecla ? ui("Tecla") : `${ui("Botón (")}${NOMBRE_TIPO[tipo]})`);
       for (const a of ACCIONES) {
         const tr = document.createElement("tr");
         const t0 = document.createElement("td");
@@ -452,11 +453,11 @@ class PantallaControles {
           const b = document.createElement("button");
           b.dataset.id = a.id;
           b.dataset.tipo = "tecla";
-          b.dataset.k = "tecla:" + a.id;
+          b.dataset.k = ui("tecla:") + a.id;
           const ks = teclasDe(a.id);
           b.textContent = ks.length ? ks.map(nombreTecla).join(" / ") : "—";
           if (this.esperando?.id === a.id && this.esperando.tipo === "tecla") {
-            b.textContent = "¿tecla?";
+            b.textContent = ui("¿tecla?");
             b.classList.add("cu-esperando");
           }
           t1.appendChild(b);
@@ -473,7 +474,7 @@ class PantallaControles {
           b.dataset.k = "boton:" + a.id;
           b.textContent = nombreBoton(botonDe(a.id), tipo);
           if (this.esperando?.id === a.id && this.esperando.tipo === "boton") {
-            b.textContent = "¿botón?";
+            b.textContent = ui("¿botón?");
             b.classList.add("cu-esperando");
           }
           t1.appendChild(b);
@@ -498,10 +499,10 @@ class PantallaControles {
       }
     }
     const est = {
-      teclado: "Elegí una acción y apretá la tecla nueva. Flechas/Enter para elegir, Tab cambia de pestaña, Esc vuelve.",
-      joystick: (g ? `Joystick: ${g.id}${g.mapping === "standard" ? "" : " · mapeo no estándar: si un botón no coincide, reasignalo"}` : "Sin joystick conectado (conectalo y apretá un botón).") + ` · Cruceta/${nombreAccionMando("circulo", tipo)} para elegir, ${nombreAccionMando("cruz", tipo)} vuelve, ${nombreBotonMando(B.L1, tipo)}/${nombreBotonMando(B.R1, tipo)} cambian de pestaña.`,
-      celular: "El mando en pantalla del celular" + (TACTIL ? "" : " (en esta compu no se ve: abrí el visor en el celular o con ?tactil)") + ". Los cambios se aplican al momento.",
-      quest: "Controles Touch del Meta Quest. Adentro del casco está lo mismo en START > CONTROLES. ← → o ‹ › cambian cada valor."
+      teclado: ui("Elegí una acción y apretá la tecla nueva. Flechas/Enter para elegir, Tab cambia de pestaña, Esc vuelve."),
+      joystick: (g ? `Joystick: ${g.id}${g.mapping === "standard" ? "" : ui(" · mapeo no estándar: si un botón no coincide, reasignalo")}` : ui("Sin joystick conectado (conectalo y apretá un botón).")) + ` · Cruceta/${nombreAccionMando("circulo", tipo)}${ui(" para elegir, ")}${nombreAccionMando("cruz", tipo)} vuelve, ${nombreBotonMando(B.L1, tipo)}/${nombreBotonMando(B.R1, tipo)}${ui(" cambian de pestaña.")}`,
+      celular: ui("El mando en pantalla del celular") + (TACTIL ? "" : ui(" (en esta compu no se ve: abrí el visor en el celular o con ?tactil)")) + ". Los cambios se aplican al momento.",
+      quest: ui("Controles Touch del Meta Quest. Adentro del casco está lo mismo en START > CONTROLES. ← → o ‹ › cambian cada valor.")
     }[P];
     this.raiz.querySelector(".cu-estado").textContent = est;
     this.nav.el?.classList.remove("foco-mando");
@@ -543,7 +544,7 @@ class PantallaControles {
     this.nav.f = 0;
     this.nav.c = PESTANAS.findIndex(([id]) => id === this.pestana);
     this.nav.ubicar();
-    this._aviso(this.pestana === "celular" || this.pestana === "quest" ? "Elegí una opción y cambiala con ‹ › (o ← →)." : "Elegí una casilla y apretá la tecla o el botón nuevo.", true);
+    this._aviso(this.pestana === "celular" || this.pestana === "quest" ? ui("Elegí una opción y cambiala con ‹ › (o ← →).") : ui("Elegí una casilla y apretá la tecla o el botón nuevo."), true);
     this.flancos = new FlancosMando;
     this._previos = this._apretados();
     const bucle = () => {
@@ -572,7 +573,7 @@ class PantallaControles {
       t: performance.now()
     };
     const a = ACCIONES.find(x => x.id === id);
-    this._aviso(tipo === "tecla" ? `Apretá una tecla para «${a.texto}» (Esc = cancelar).` : `Apretá un botón del joystick para «${a.texto}» (Esc o esperar 6 s = cancelar).`);
+    this._aviso(tipo === "tecla" ? `${ui("Apretá una tecla para «")}${a.texto}» (Esc = cancelar).` : `${ui("Apretá un botón del joystick para «")}${a.texto}» (Esc o esperar 6 s = cancelar).`);
     this._previos = this._apretados();
     this.dibujar();
   }
@@ -607,7 +608,7 @@ class PantallaControles {
       if (tecla_reservada(e.code) || e.repeat) return true;
       const ok = asignarTecla(E.id, e.code);
       this.esperando = null;
-      this._aviso(ok ? `«${ACCIONES.find(x => x.id === E.id).texto}» = ${nombreTecla(e.code)}` : "Esa tecla no se puede usar.", true);
+      this._aviso(ok ? `«${ACCIONES.find(x => x.id === E.id).texto}» = ${nombreTecla(e.code)}` : ui("Esa tecla no se puede usar."), true);
       this.dibujar();
       return true;
     }
@@ -641,7 +642,7 @@ class PantallaControles {
     if (E?.tipo === "boton") {
       if (performance.now() - E.t > 6e3) {
         this.esperando = null;
-        this._aviso("Cancelado (no se apretó ningún botón).", true);
+        this._aviso(ui("Cancelado (no se apretó ningún botón)."), true);
         this.dibujar();
         return;
       }

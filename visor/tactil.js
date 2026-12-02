@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import { PAD } from "./inventario.js";
 
@@ -275,10 +276,10 @@ export class Tactil {
       cruz._p = kp;
       cruz.classList.toggle("fijo", p > 0 && !nj);
       const s = cruz.querySelector("small");
-      if (s) s.textContent = nj ? "VOLTERETA" : p ? "PARAR" : "AGACHAR";
+      if (s) s.textContent = nj ? ui("VOLTERETA") : p ? ui("PARAR") : ui("AGACHAR");
       const ag = this.raiz.querySelector('[data-b="agachar_nj"]');
       if (ag) {
-        ag.textContent = p ? "PARAR" : "AGACHAR";
+        ag.textContent = p ? ui("PARAR") : ui("AGACHAR");
         ag.classList.toggle("fijo", p > 0);
       }
     }
@@ -286,9 +287,9 @@ export class Tactil {
       this._ninja = nj;
       this.raiz.classList.toggle("ninja", nj);
       const cu = this.raiz.querySelector('[data-b="cuadrado"] small');
-      if (cu) cu.textContent = nj ? "ESPADA" : "ARMA";
+      if (cu) cu.textContent = nj ? ui("ESPADA") : ui("ARMA");
       const r2 = this.raiz.querySelector('[data-b="r2"]');
-      if (r2) r2.innerHTML = (nj ? "RAYO" : "ARMAS") + "<i>R2</i>";
+      if (r2) r2.innerHTML = (nj ? ui("RAYO") : ui("ARMAS")) + "<i>R2</i>";
     }
     this.ubicar();
   }

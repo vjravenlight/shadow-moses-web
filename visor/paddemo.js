@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import { miraRifleEscena } from "./mira_armas.js";
 
@@ -606,7 +607,7 @@ function armarCapa() {
   const sub = document.createElement("div");
   sub.style.cssText = 'position:absolute;left:4%;right:4%;top:calc(100%*186/224);text-align:center;color:#e8e8e8;font-family:"Trebuchet MS",Verdana,Arial,sans-serif;' + "font-size:calc(min(100vw,100vh*320/224)*0.034);text-shadow:1px 1px 0 #000,-1px -1px 0 #000;white-space:pre-line;line-height:1.2;";
   const boton = document.createElement("button");
-  boton.textContent = "SALTEAR ▶▶";
+  boton.textContent = ui("SALTEAR ▶▶");
   boton.style.cssText = "position:fixed;right:14px;bottom:14px;padding:10px 16px;font:bold 15px Consolas,monospace;color:#dfe;background:rgba(0,30,10,.75);border:1px solid #6c9;border-radius:4px;display:none;cursor:pointer;";
   pant.append(ventana, sub);
   ventana.appendChild(fundido);

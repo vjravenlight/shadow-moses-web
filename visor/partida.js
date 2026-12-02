@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import { integral } from "./integral.js";
 
@@ -651,7 +652,7 @@ export class Partida {
         } : o
       };
     }
-    this.log(`load ${st || "(misma área)"} ${Object.keys(o).filter(k => k !== "origen").map(k => "-" + k).join(" ")}`);
+    this.log(`load ${st || ui("(misma área)")} ${Object.keys(o).filter(k => k !== "origen").map(k => "-" + k).join(" ")}`);
   }
   alSalirEscenario() {
     this._cargaDiferida();
@@ -761,7 +762,7 @@ export class Partida {
       };
       r.demos.push(...e.demos);
       if (d.area) this.visor.area = d.area;
-    } else r.avisos.push(`sin datos de partida para ${st}`);
+    } else r.avisos.push(`${ui("sin datos de partida para ")}${st}`);
     if (r.avisos.length) this.log("aviso: " + r.avisos.join("; "));
     this.log(`entra a ${st} (${tipo}) progreso ${this.progreso}, ${r.items ? r.items.length + " ítems" : "ítems del disco"}${r.punto ? ", punto de regreso" : ""}`);
     if (this.op.autoGuardar !== false && r.punto) this.guardarAuto();
@@ -875,7 +876,7 @@ export class Partida {
   guardar(ranura, extra = {}) {
     const d = this.paraGuardar(extra);
     const ok = Partida.escribirRanura(ranura, d);
-    this.log(`guardado en ${ranura}: ${ok ? "ok" : "FALLÓ"}`);
+    this.log(`guardado en ${ranura}: ${ok ? "ok" : ui("FALLÓ")}`);
     return ok ? d : null;
   }
   paraGuardar(extra = {}) {
@@ -1051,7 +1052,7 @@ export class Partida {
     }, f); else g.ejecutar(f);
   }
   static validar(d) {
-    if (!d || typeof d !== "object") throw new Error("no es una partida");
+    if (!d || typeof d !== "object") throw new Error(ui("no es una partida"));
     if (d.formato === FORMATO && d.punto && Array.isArray(d.punto.g) && Array.isArray(d.punto.l) && d.punto.st) return d;
     if (d.version === 1 && d.vars && d.st) {
       return {
@@ -1076,7 +1077,7 @@ export class Partida {
         convertido: true
       };
     }
-    throw new Error("no es una partida de MGS (formato desconocido)");
+    throw new Error(ui("no es una partida de MGS (formato desconocido)"));
   }
   static leerRanura(r) {
     try {

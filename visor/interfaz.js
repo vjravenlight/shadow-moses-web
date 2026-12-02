@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import { disposicionHud, modoHud, ponerModoHud, configurarHud } from "./hud.js";
 
@@ -13,8 +14,8 @@ const GRUPOS_DEF = {
 };
 
 const TEXTO_HUD = {
-  original: [ "HUD: original (la Play)", "El cuadro de 320×240 del juego, escalado y centrado: igual que en la Play. LIFE aparece al cambiar la vida y se va a los 5 s." ],
-  adaptado: [ "HUD: adaptado a la pantalla", "LIFE, radar, arma e ítem en las esquinas de la pantalla (vertical u horizontal), sin tapar los controles táctiles; LIFE siempre a la vista." ]
+  original: [ "HUD: original (la Play)", ui("El cuadro de 320×240 del juego, escalado y centrado: igual que en la Play. LIFE aparece al cambiar la vida y se va a los 5 s.") ],
+  adaptado: [ ui("HUD: adaptado a la pantalla"), ui("LIFE, radar, arma e ítem en las esquinas de la pantalla (vertical u horizontal), sin tapar los controles táctiles; LIFE siempre a la vista.") ]
 };
 
 export class Interfaz {
@@ -106,7 +107,7 @@ export class Interfaz {
     this._claveBoton = clave;
     const tecla = this.tactil ? "" : '<span class="tecla">Tab</span>';
     b.innerHTML = abierto ? `<span class="ic">&#10005;</span><span class="tx">CERRAR</span>${tecla}` : `<span class="ic">&#9776;</span><span class="tx">MENÚ</span>${tecla}`;
-    b.title = abierto ? "Cerrar el menú y volver (Tab, M o Escape)" : "Abrir el menú (Tab o M)";
+    b.title = abierto ? ui("Cerrar el menú y volver (Tab, M o Escape)") : ui("Abrir el menú (Tab o M)");
     b.setAttribute("aria-expanded", abierto ? "true" : "false");
     this._clavePos = "";
   }

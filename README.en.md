@@ -113,3 +113,7 @@ Uses [three.js](https://threejs.org) (MIT), [Node.js](https://nodejs.org), [Pyth
 [source code](https://ffmpeg.org/download.html#get-sources)).
 The converter's function and table names (`tools/names.txt`, `tools/tablas_ref.json`) come from the community work of
 [FoxdieTeam/mgs_reversing](https://github.com/FoxdieTeam/mgs_reversing).
+
+### Menu language
+
+Choose **English** or **Español** on the camera selection screen. The in-game menu also has a **Menu language** button. Changing it returns to the title. The menu language is saved separately from **Text** and **Voice language**, which use the available disc data.

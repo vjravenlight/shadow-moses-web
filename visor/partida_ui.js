@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import { Partida, RANURAS, RANURA_AUTO, SIGLAS_NIVEL } from "./partida.js";
 
@@ -99,11 +100,11 @@ export class PartidaUI {
         detalle: [ ra.area, ra.siglas, ra.tiempo ]
       });
       const r = await this._menu({
-        titulo: "JUGAR",
+        titulo: ui("JUGAR"),
         sub: "",
         filas: filas,
         botones: [],
-        ayuda: "O ELEGIR    X VOLVER",
+        ayuda: ui("O ELEGIR    X VOLVER"),
         cursor: cursor,
         sola: true
       });
@@ -173,7 +174,7 @@ export class PartidaUI {
     const r = await this._menu({
       titulo: "SELECT GAME LEVEL",
       filas: filas,
-      ayuda: "O ELEGIR    X VOLVER",
+      ayuda: ui("O ELEGIR    X VOLVER"),
       cursor: Math.max(0, c - desde),
       sola: true
     });
@@ -193,9 +194,9 @@ export class PartidaUI {
         marca: "USA"
       }, {
         texto: "INTEGRAL",
-        marca: "JAPON"
+        marca: ui("JAPON")
       } ],
-      ayuda: "O ELEGIR    X VOLVER",
+      ayuda: ui("O ELEGIR    X VOLVER"),
       cursor: a.ultima === "integral" ? 1 : 0,
       sola: true
     });
@@ -211,13 +212,13 @@ export class PartidaUI {
     if (!clear && !todoDesbloqueado()) return false;
     const r = await this._menu({
       titulo: "ALTERNATE ROUND",
-      sub: clear ? "INTEGRAL - CLEAR DATA" : "INTEGRAL - TODO DESBLOQUEADO",
+      sub: clear ? "INTEGRAL - CLEAR DATA" : ui("INTEGRAL - TODO DESBLOQUEADO"),
       filas: [ {
         texto: "YES"
       }, {
         texto: "NO"
       } ],
-      ayuda: "O ELEGIR    X VOLVER",
+      ayuda: ui("O ELEGIR    X VOLVER"),
       cursor: clear ? 0 : 1,
       sola: true
     });
@@ -226,14 +227,14 @@ export class PartidaUI {
   async smoking() {
     if (!todoDesbloqueado()) return false;
     const r = await this._menu({
-      titulo: "SMOKING",
-      sub: "TODO DESBLOQUEADO",
+      titulo: ui("SMOKING"),
+      sub: ui("TODO DESBLOQUEADO"),
       filas: [ {
         texto: "YES"
       }, {
         texto: "NO"
       } ],
-      ayuda: "O ELEGIR    X VOLVER",
+      ayuda: ui("O ELEGIR    X VOLVER"),
       cursor: 1,
       sola: true
     });
@@ -247,8 +248,8 @@ export class PartidaUI {
         titulo: "LOAD DATA",
         sub: "MEMORY CARD",
         filas: lista.map(f => this._filaRanura(f)),
-        botones: this.modoVR ? [ "VOLVER" ] : [ "IMPORTAR", "EXPORTAR", "VOLVER" ],
-        ayuda: "O CARGAR    X VOLVER",
+        botones: this.modoVR ? [ ui("VOLVER") ] : [ ui("IMPORTAR"), ui("EXPORTAR"), ui("VOLVER") ],
+        ayuda: ui("O CARGAR    X VOLVER"),
         cursor: cursor
       });
       if (!r || r.boton === "VOLVER") {
@@ -298,8 +299,8 @@ export class PartidaUI {
         sub: sub,
         subIdx: areaIdx,
         filas: lista.map(f => this._filaRanura(f)),
-        botones: this.modoVR ? [ "VOLVER" ] : [ "EXPORTAR", "VOLVER" ],
-        ayuda: "O GUARDAR    X VOLVER",
+        botones: this.modoVR ? [ ui("VOLVER") ] : [ ui("EXPORTAR"), ui("VOLVER") ],
+        ayuda: ui("O GUARDAR    X VOLVER"),
         cursor: cursor
       });
       if (!r || r.boton === "VOLVER") {

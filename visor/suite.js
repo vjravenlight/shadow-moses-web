@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 "use strict";
 
@@ -6,15 +7,15 @@ const TEXTOS = {
     portada: "PORTADA",
     clasif: "ARCHIVO CLASIFICADO · SOLO PERSONAL AUTORIZADO",
     bajada: "Elegí la misión. El juego arranca con su título y sus menús de PlayStation, tal cual.",
-    jugar: "JUGAR",
+    jugar: ui("JUGAR"),
     jugar_d: "La misión entera, desde el muelle hasta el final, con el título y las opciones del original.",
     vrmis: "VR MISSIONS",
     vrmis_d: "El entrenamiento de realidad virtual del disco: sigilo, armas y pruebas contra reloj.",
-    escenarios: "ESCENARIOS",
+    escenarios: ui("ESCENARIOS"),
     escenarios_d: "Recorré cada escenario a tu ritmo, con o sin guardias, caminando o en vuelo libre.",
-    museo: "MUSEO",
+    museo: ui("MUSEO"),
     museo_d: "Una sala con los personajes, vehículos y jefes del juego, para caminarla entre ellos.",
-    objetos: "OBJETOS",
+    objetos: ui("OBJETOS"),
     objetos_d: "Los modelos del disco uno por uno, para girarlos y mirarlos de cerca.",
     casco: "CASCO VR",
     casco_d: "Con un Meta Quest o un Pico: el juego, el códec y las cinemáticas alrededor tuyo.",

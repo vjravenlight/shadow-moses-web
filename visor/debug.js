@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import * as tele from "./telemetria.js";
 
@@ -291,7 +292,7 @@ function crearPanel() {
 function pintarEstado() {
   const e = estado();
   const p = e.pos ? `${e.pos.x.toFixed(2)}, ${e.pos.y.toFixed(2)}, ${e.pos.z.toFixed(2)}` : "—";
-  cajaEst.textContent = `FPS ${Math.round(fr.ema)} · peor cuadro ${Math.round(fr.peor)} ms · tirones ${fr.tirones} · trabones ${fr.trabones}\nmemoria ${e.mem ?? "?"} MB · dibujado ${e.draw ?? "?"} llamadas, ${e.tris ?? "?"} triángulos · ${e.geos ?? "?"} geometrías, ${e.texs ?? "?"} texturas\nmodo ${e.modo ?? "?"} · escenario ${e.esc ?? "?"} (${e.nivelT ?? 0} s) · pos ${p}\njuego: alerta ${e.alerta ?? "-"} · vida ${e.vida ?? "-"} · guardias ${e.guardias ?? "-"} · audio ${e.audio ?? "-"} · VR ${e.xr ? "sí" : "no"}\nenvío: ${activo ? ultimoEnvio : "apagado"} · cola ${cola.length}`;
+  cajaEst.textContent = `FPS ${Math.round(fr.ema)} · peor cuadro ${Math.round(fr.peor)} ms · tirones ${fr.tirones} · trabones ${fr.trabones}\nmemoria ${e.mem ?? "?"} MB · dibujado ${e.draw ?? "?"} llamadas, ${e.tris ?? "?"} triángulos · ${e.geos ?? "?"} geometrías, ${e.texs ?? "?"} texturas\nmodo ${e.modo ?? "?"} · escenario ${e.esc ?? "?"} (${e.nivelT ?? 0} s) · pos ${p}\njuego: alerta ${e.alerta ?? "-"} · vida ${e.vida ?? "-"} · guardias ${e.guardias ?? "-"} · audio ${e.audio ?? "-"} · VR ${e.xr ? ui("sí") : "no"}\nenvío: ${activo ? ultimoEnvio : "apagado"} · cola ${cola.length}`;
 }
 
 function pintarLog() {

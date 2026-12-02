@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
 import { sonido } from "./sonido.js";
 
@@ -1550,10 +1551,10 @@ export class Demo {
     telops.appendChild(lienzoT);
     const sub = mk(cuadro, 'position:absolute;left:4%;right:4%;text-align:center;color:#e8e8e8;font-family:"Trebuchet MS",Verdana,Arial,sans-serif;' + "text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;white-space:pre-line;line-height:1.2;display:none;letter-spacing:.02em;");
     raiz.appendChild(cuadro);
-    const carga = mk(raiz, "position:absolute;right:14px;bottom:12px;color:#9fd0a8;font:13px Consolas,monospace;display:none;text-shadow:0 0 3px #000;", "CARGANDO…");
+    const carga = mk(raiz, "position:absolute;right:14px;bottom:12px;color:#9fd0a8;font:13px Consolas,monospace;display:none;text-shadow:0 0 3px #000;", ui("CARGANDO…"));
     const ayuda = mk(raiz, "position:absolute;right:14px;top:12px;color:#cfe;font:12px Consolas,monospace;opacity:0;transition:opacity .6s;text-shadow:0 0 3px #000;");
     const boton = document.createElement("button");
-    boton.textContent = "SALTEAR ▶▶";
+    boton.textContent = ui("SALTEAR ▶▶");
     boton.style.cssText = "position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));padding:10px 16px;font:bold 15px Consolas,monospace;color:#dfe;background:rgba(0,30,10,.75);" + "border:1px solid #6c9;border-radius:4px;pointer-events:auto;display:none;cursor:pointer;";
     boton.addEventListener("click", e => {
       e.stopPropagation();
@@ -1594,13 +1595,13 @@ export class Demo {
     }
   }
   _textoCarga(f) {
-    if (this._ui) this._ui.carga.textContent = `CARGANDO… ${Math.round(f * 100)}%`;
+    if (this._ui) this._ui.carga.textContent = `${ui("CARGANDO… ")}${Math.round(f * 100)}%`;
   }
   _mostrarAyuda() {
     const u = this._ui;
     if (!u) return;
     const tactil = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
-    u.ayuda.textContent = tactil ? "tocá la pantalla para saltear" : "Enter / Start: saltear";
+    u.ayuda.textContent = tactil ? ui("tocá la pantalla para saltear") : ui("Enter / Start: saltear");
     u.ayuda.style.opacity = .85;
     clearTimeout(this._tAyuda);
     this._tAyuda = setTimeout(() => {
